@@ -9,6 +9,8 @@ public class PlatormBreakableBehavior : PlatformBehavior, ITimeAffectable
     [SerializeField] private float secondsToFall = 2f;
     [SerializeField] private float secondsToReset = 3f;
     [SerializeField] private float secondsToReturn = 2f;
+    [SerializeField] private Vector3 shakenDistance = new Vector3(1, 0, 1);
+    [SerializeField] private AudioClip breakingAudio;
     [SerializeField] private bool isActive = true;
 
     [Header("Fall Settings")]
@@ -16,6 +18,7 @@ public class PlatormBreakableBehavior : PlatformBehavior, ITimeAffectable
 
     private Vector3 pointA;
     private Vector3 pointB;
+    private Vector3 pointS;
 
     private bool isBreaking = false;
 
@@ -49,15 +52,28 @@ public class PlatormBreakableBehavior : PlatformBehavior, ITimeAffectable
     private IEnumerator I_BreakPlatform()
     {
         isBreaking = true;
-
+        pointS = pointA + shakenDistance;
         float tempoAtual = 0f;
+
+        int idTween = LeanTween.move(gameObject, pointS, secondsToBreak/20).setLoopPingPong().id;
+        MusicManager.PlaySound(breakingAudio, transform.position);
 
         while (tempoAtual < secondsToBreak)
         {
             tempoAtual += Time.deltaTime * timeMultiplier;
+            if (timeMultiplier == 0)
+            {
+                LeanTween.pause(idTween);
+            }else if (LeanTween.isPaused(idTween))
+            {
+                LeanTween.resume(idTween);
+            }
+
             yield return null;
         }
 
+        transform.position = pointA;
+        LeanTween.cancel(idTween);
         tempoAtual = 0f;
 
         while (tempoAtual < secondsToFall)
@@ -102,6 +118,8 @@ public class PlatormBreakableBehavior : PlatformBehavior, ITimeAffectable
     private void ResetPlatform()
     {
         StopAllCoroutines();
+        LeanTween.cancel(gameObject);
+        isBreaking = false;
         transform.position = pointA;
     }
 }
