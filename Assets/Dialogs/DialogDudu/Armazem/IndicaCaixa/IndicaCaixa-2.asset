@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e907af9597e67d44fb60d831988b8ae0, type: 3}
+  m_Name: IndicaCaixa-2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  profileImage: {fileID: 21300000, guid: b6c270257313f7a40b346c9b3a83c95f, type: 3}
+  text: '(Alice)
+
+    Hmmm... Pensa, Alice. Pensa....'
+  nextDialog:
+  - {fileID: 11400000, guid: f5475b123c3df7241b6a3ede2c4e41ec, type: 2}
+  - {fileID: 11400000, guid: 01646294a3eb1614ca7934b1006bdb5f, type: 2}
