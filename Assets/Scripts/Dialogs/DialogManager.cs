@@ -41,6 +41,7 @@ public class DialogManager : MonoBehaviour
     
     public void IniciarDialogo(DialogData dialogoInicial)
     {
+        TimeManager.Instance.SetTimeMultiplier(0f);
         _playerMovement.SetMovementEnabled(false);
         _playerInteraction.BlockTimeTravelInput();
         Player.enabled = false;
@@ -82,7 +83,8 @@ public class DialogManager : MonoBehaviour
             _playerMovement.SetMovementEnabled(true);
             _playerInteraction.UnblockTimeTravelInput();
             Player.enabled = true;
-            dialogoAberto = false;  
+            dialogoAberto = false;
+            TimeManager.Instance.SetTimeMultiplier(1f);
         }
         else
         {
