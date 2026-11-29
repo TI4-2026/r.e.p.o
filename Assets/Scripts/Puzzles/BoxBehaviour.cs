@@ -25,6 +25,11 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
         TimeTravel.OnTimeChange.AddListener(ChangeTimeModel);
     }
 
+    private void OnDestroy()
+    {
+        TimeTravel.OnTimeChange.RemoveListener(ChangeTimeModel);
+    }
+
     private void Update() {
 
         if (!isMoveObjectMode) return;
@@ -40,9 +45,10 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
     public override void OnPlayerCollisionEnter(GameObject player)
     {
         if (IsDisableInteraction() || falling) return;
-        
+        if (player == null || !player.TryGetComponent(out PlayerInteraction interaction)) return;
+
         isPlayerClose = true;
-        playerInteraction = player.GetComponent<PlayerInteraction>();
+        playerInteraction = interaction;
         playerInteraction.PossibilityToMoveObject(gameObject, EnableMoveObjectMode, DisableMoveObjectMode);
     }
 
@@ -51,8 +57,11 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
         if (!isPlayerClose) return;
 
         isPlayerClose = false;
-        playerInteraction.RemovePossibilityToMoveObject(gameObject);
-        playerInteraction = null;
+        if (playerInteraction != null)
+        {
+            playerInteraction.RemovePossibilityToMoveObject(gameObject);
+            playerInteraction = null;
+        }
     }
 
     // ----------------- Private Methods -----------------

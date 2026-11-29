@@ -18,9 +18,16 @@ public class PlayerInteraction: MonoBehaviour
     private Action moveObjectDisable;
     private bool isMoveObjectMode = false;
 
+    public event Action<bool, bool> OnMoveObjectPromptChanged;
+    public bool IsMoveObjectMode => isMoveObjectMode;
+    public bool HasMoveObjectCandidate => moveObject != null;
+
     private void Awake()
     {
-        GameManager.Instance.player = gameObject;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.player = gameObject;
+        }
     }
 
     void Start()
@@ -35,6 +42,7 @@ public class PlayerInteraction: MonoBehaviour
     private void OnDestroy()
     {
         TimeTravel.OnTimeChange.RemoveListener(RevokeInteraction);
+        UpdateMoveObjectPrompt(false, false);
     }
 
     // ----------------- Input Actions -----------------
@@ -118,6 +126,11 @@ public class PlayerInteraction: MonoBehaviour
         moveObject = go;
         moveObjectEnable = enable;
         moveObjectDisable = disable;
+
+        if (!isMoveObjectMode && moveObject != null)
+        {
+            UpdateMoveObjectPrompt(true, false);
+        }
     }
 
     public void RemovePossibilityToMoveObject(GameObject go)
@@ -128,6 +141,7 @@ public class PlayerInteraction: MonoBehaviour
             moveObject = null;
             moveObjectEnable = null;
             moveObjectDisable = null;
+            UpdateMoveObjectPrompt(false, false);
         }
     }
 
@@ -144,10 +158,16 @@ public class PlayerInteraction: MonoBehaviour
             if (moveObject != null)
             {
                 isMoveObjectMode = false;
-                playerMovement.SetMoveObjectMode(false, null);
-                playerMovement.SetDefaultSpeed();
+                if (playerMovement != null)
+                {
+                    playerMovement.SetMoveObjectMode(false, null);
+                    playerMovement.SetDefaultSpeed();
+                }
                 moveObjectDisable?.Invoke();
                 moveObject = null;
+                moveObjectEnable = null;
+                moveObjectDisable = null;
+                UpdateMoveObjectPrompt(false, false);
                 return true;
             }
         }else
@@ -155,9 +175,13 @@ public class PlayerInteraction: MonoBehaviour
             if (moveObject != null)
             {
                 isMoveObjectMode = true;
-                playerMovement.SetMoveObjectMode(true, moveObject);
-                playerMovement.SetSpeed(playerMovement.GetSpeed()/2);
+                if (playerMovement != null)
+                {
+                    playerMovement.SetMoveObjectMode(true, moveObject);
+                    playerMovement.SetSpeed(playerMovement.GetSpeed()/2);
+                }
                 moveObjectEnable?.Invoke();
+                UpdateMoveObjectPrompt(true, true);
                 return true;
             }
         }  
@@ -168,6 +192,23 @@ public class PlayerInteraction: MonoBehaviour
     }
     
     // ----------------- Private Methods -----------------
+
+    private void UpdateMoveObjectPrompt(bool visible, bool isCarrying)
+    {
+        OnMoveObjectPromptChanged?.Invoke(visible, isCarrying);
+
+        Hud hud = GameManager.Instance != null ? GameManager.Instance.Hud : null;
+        if (hud == null) return;
+
+        if (visible)
+        {
+            hud.ShowMoveObjectPrompt(isCarrying);
+        }
+        else
+        {
+            hud.HideMoveObjectPrompt();
+        }
+    }
 
     private void SetCameraInputEnabled(bool enabled)
     {
