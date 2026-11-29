@@ -3,15 +3,21 @@ using UnityEngine;
 
 public class EnableObjectOnDestroy : MonoBehaviour
 {
-    [SerializeField] private GameObject objectToEnable;
+    [SerializeField] private GameObject[] objectsToEnable;
 
     private void Start()
     {
-        objectToEnable.SetActive(false);
+        foreach (var obj in objectsToEnable)
+        {
+            if (obj != null) obj.SetActive(false);
+        }
     }
 
     private void OnDestroy()
     {
-        objectToEnable.SetActive(true);
+        foreach (var obj in objectsToEnable)
+        {
+            if (obj != null) obj.SetActive(true);
+        }
     }
 }

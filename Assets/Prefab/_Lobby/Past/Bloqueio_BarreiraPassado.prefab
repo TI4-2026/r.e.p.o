@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7665717506525633035}
   - component: {fileID: 9123456789012345678}
-  m_Layer: 0
+  - component: {fileID: 5997072111081623151}
+  m_Layer: 3
   m_Name: Bloqueio_BarreiraPassado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +53,27 @@ MonoBehaviour:
   maxDistance: 45
   hysteresis: 5
   checkInterval: 0.25
+--- !u!65 &5997072111081623151
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65739904480460944}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 21.87505, y: 12.5, z: 3.5000033}
+  m_Center: {x: 1.8474111e-13, y: 5.75, z: 1.2500017}
 --- !u!1 &172405273189128768
 GameObject:
   m_ObjectHideFlags: 0
@@ -387,7 +409,7 @@ Transform:
   m_GameObject: {fileID: 1982743433997025101}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.13053402, z: -0, w: -0.9914439}
-  m_LocalPosition: {x: -0.112885475, y: 6.71372, z: -3.2000034}
+  m_LocalPosition: {x: -0.112885475, y: 7.4137197, z: -3.2000034}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1283,7 +1305,7 @@ Transform:
   m_GameObject: {fileID: 7011000307058031813}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.000004917383}
-  m_LocalPosition: {x: -0.1128245, y: 6.71372, z: 3.0000012}
+  m_LocalPosition: {x: -0.1128245, y: 7.4137197, z: 3.0000012}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
