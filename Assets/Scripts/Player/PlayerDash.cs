@@ -17,7 +17,8 @@ public class PlayerDash : MonoBehaviour
     [SerializeField] private AudioClip sound;
     [SerializeField] private Animator animator;
     private CharacterController characterController;
-    private PlayerMovement playerMovement;
+    private PlayerMovement _playerMovement;
+    private PlayerInteraction _playerInteraction;
 
     // ---------- Control Variables ----------
     private bool isDashing = false;
@@ -47,7 +48,8 @@ public class PlayerDash : MonoBehaviour
     void Awake()
     {
         characterController = GetComponent<CharacterController>();
-        playerMovement = GetComponent<PlayerMovement>();
+        _playerMovement = GetComponent<PlayerMovement>();
+        _playerInteraction = GetComponent<PlayerInteraction>();
     }
 
     void FixedUpdate()
@@ -63,7 +65,7 @@ public class PlayerDash : MonoBehaviour
         dashElapsed += Time.fixedDeltaTime;
         float t = dashDuration > 0f ? Mathf.Clamp01(dashElapsed / dashDuration) : 1f;
         float currentSpeed = Mathf.Lerp(dashStartSpeed, dashEndSpeed, t);
-        playerMovement.SetExternalHorizontalVelocity(dashDirection * currentSpeed);
+        _playerMovement.SetExternalHorizontalVelocity(dashDirection * currentSpeed);
 
         if (t >= 1f)
         {
@@ -75,7 +77,7 @@ public class PlayerDash : MonoBehaviour
 
     public bool CanDash()
     {
-        return (playerMovement == null || playerMovement.isMovementEnabled) && !isDashing && CooldownRemaining <= 0f;
+        return (_playerMovement == null || _playerMovement.isMovementEnabled) && !isDashing && CooldownRemaining <= 0f;
     }
 
     public void SetSandevistan(Sandevistan sand)
@@ -88,8 +90,9 @@ public class PlayerDash : MonoBehaviour
         if (!isDashing) return;
 
         isDashing = false;
+        sandevistanActive.ClearTrailExternally();
         if (animator != null) animator.SetBool("dashing", false);
-        if (playerMovement != null) playerMovement.ClearExternalHorizontalVelocity(preserveRunMomentum: false);
+        if (_playerMovement != null) _playerMovement.ClearExternalHorizontalVelocity(preserveRunMomentum: false);
     }
 
     // --------------- Private Methods ---------------
@@ -106,9 +109,9 @@ public class PlayerDash : MonoBehaviour
             transform.LookAt(transform.position + lookDirection);
         }
 
-        float runSpeed = playerMovement.GetSpeed();
+        float runSpeed = _playerMovement.GetSpeed();
         dashStartSpeed = Mathf.Max(dashSpeed * 2f, runSpeed * 1.5f);
-        dashEndSpeed = playerMovement.HasMoveInput ? runSpeed : 0f;
+        dashEndSpeed = _playerMovement.HasMoveInput ? runSpeed : 0f;
 
         float averageSpeed = Mathf.Max(0.1f, (dashStartSpeed + dashEndSpeed) * 0.5f);
         dashDuration = dashDistance / averageSpeed;
@@ -120,21 +123,23 @@ public class PlayerDash : MonoBehaviour
         animator.SetBool("dashing", true);
         sandevistanActive.ActivateTrailExternally();
 
-        playerMovement.SetMovementEnabled(false);
-        playerMovement.SetExternalHorizontalVelocity(dashDirection * dashStartSpeed);
+        _playerMovement.SetMovementEnabled(false);
+        _playerMovement.SetExternalHorizontalVelocity(dashDirection * dashStartSpeed);
+        _playerInteraction.BlockTimeTravelInput();
     }
 
     private void EndDash()
     {
         isDashing = false;
         animator.SetBool("dashing", false);
-        playerMovement.SetMovementEnabled(true);
-        playerMovement.ClearExternalHorizontalVelocity(preserveRunMomentum: true);
+        _playerMovement.SetMovementEnabled(true);
+        _playerMovement.ClearExternalHorizontalVelocity(preserveRunMomentum: true);
+        _playerInteraction.UnblockTimeTravelInput();
     }
 
     private Vector3 GetDashDirection()
     {
-        Vector3 inputDirection = playerMovement.GetMovementDirection();
+        Vector3 inputDirection = _playerMovement.GetMovementDirection();
         inputDirection.y = 0f;
 
         if (inputDirection.sqrMagnitude <= 0.0001f)

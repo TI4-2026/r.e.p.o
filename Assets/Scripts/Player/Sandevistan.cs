@@ -40,6 +40,8 @@ public class Sandevistan : MonoBehaviour
         ClearTrailObjects();
     }
     
+    // ------------------- Public Methods -------------------
+    
     public void ActivateTrailExternally()
     {
         if (!isTrailActive)
@@ -48,6 +50,13 @@ public class Sandevistan : MonoBehaviour
             StartCoroutine(ActivateTrail(activetime));
         }
     }
+
+    public void ClearTrailExternally()
+    {
+        ClearTrailObjects();
+    }
+    
+    // ------------------- Private Methods -------------------
     
     IEnumerator ActivateTrail (float timeActive)
     {

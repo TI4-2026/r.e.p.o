@@ -59,7 +59,8 @@ public class TimeTravel : MonoBehaviour
     private List<GameObject> blockedArea; // Todos os objetos que estao bloqueando o time travel
     private DialogData blockedAreaDialog;
     
-    private PlayerCollisionSelf playerCollisionSelf;
+    private PlayerCollisionSelf _playerCollisionSelf;
+    private PlayerDash _playerDash;
     private GameManager gameManager;
     
     // ----------------- Default Methods -----------------
@@ -70,7 +71,8 @@ public class TimeTravel : MonoBehaviour
         blockedArea = new List<GameObject>();
         blockedAreaDialog = null;
     
-        playerCollisionSelf = GameManager.Instance.player.GetComponent<PlayerCollisionSelf>();
+        _playerCollisionSelf = GameManager.Instance.player.GetComponent<PlayerCollisionSelf>();
+        _playerDash = GameManager.Instance.player.GetComponent<PlayerDash>();
         gameManager = GameManager.Instance;
         
         UpdateCooldownDisplay();
@@ -110,8 +112,6 @@ public class TimeTravel : MonoBehaviour
     public void OnChangeTime()
     {
         if (Time.timeScale == 0f) return;
-        
-        Debug.Log($"Lista: {blockedArea.Count} | bloqueado: {onBlockedArea}");
 
         if (onBlockedArea)
         {
@@ -172,7 +172,7 @@ public class TimeTravel : MonoBehaviour
 
         if (checkCollisions)
         {
-            if (playerCollisionSelf.CheckPlayerInsideObject(restartPlayer: true, showBlackFade: false))
+            if (_playerCollisionSelf.CheckPlayerInsideObject(restartPlayer: true, showBlackFade: false))
             {
                 playersCollisionDeath++;
                 
