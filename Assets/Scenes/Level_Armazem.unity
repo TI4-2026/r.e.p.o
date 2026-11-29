@@ -86293,6 +86293,7 @@ GameObject:
   - component: {fileID: 1887973451}
   - component: {fileID: 1887973453}
   - component: {fileID: 1887973452}
+  - component: {fileID: 1887973454}
   m_Layer: 6
   m_Name: Puzzle_Caixa
   m_TagString: Untagged
@@ -86350,6 +86351,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.21476805, y: 0.029742444, z: 0.9365988}
   m_Center: {x: 1.450862, y: -0.45600274, z: -3.7154243}
+--- !u!114 &1887973454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887973450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ebe18ad095fe04ca1c19efc94eca98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForcedTimeTravel
+  changetoFuture: 1
 --- !u!1001 &1890385645
 PrefabInstance:
   m_ObjectHideFlags: 0
