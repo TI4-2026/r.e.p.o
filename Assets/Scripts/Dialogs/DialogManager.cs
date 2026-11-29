@@ -3,6 +3,7 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 public class DialogManager : MonoBehaviour
 {
     // ----------- Singleton -----------
@@ -17,6 +18,7 @@ public class DialogManager : MonoBehaviour
 
 
     public TMP_Text texto;
+    public Image spriteProfile;
     public DialogData dialog;
     public GameObject dialogBox;
     public CharacterController Player;
@@ -61,7 +63,7 @@ public class DialogManager : MonoBehaviour
         }
         //Debug.Log("Texto recebido: " + dialog.text);
         dialogoAberto = true;   
-        MostrarTextoAnimado(dialog.text);
+        MostrarTextoAnimado(dialog.text, dialog.profileImage);
     }
     public void Proximo(InputAction.CallbackContext context)
     {
@@ -85,7 +87,7 @@ public class DialogManager : MonoBehaviour
         else
         {
             dialog = dialog.nextDialog[0];
-            MostrarTextoAnimado(dialog.text);
+            MostrarTextoAnimado(dialog.text, dialog.profileImage);
         }
         }
     }
@@ -102,16 +104,17 @@ public class DialogManager : MonoBehaviour
             return;
         }
         dialog = dialog.nextDialog[1];
-        MostrarTextoAnimado(dialog.text);
+        MostrarTextoAnimado(dialog.text, dialog.profileImage);
         }
     }
-     void MostrarTextoAnimado(string novoTexto)
+     void MostrarTextoAnimado(string novoTexto, Sprite sprite)
     {
         if (tweenAtual != null)
             LeanTween.cancel(gameObject);
 
         StopAllCoroutines();
 
+        spriteProfile.sprite = sprite;
         textoAtualCompleto = novoTexto;
         animandoTexto = true;
 
