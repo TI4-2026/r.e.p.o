@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class DialogData : ScriptableObject
 {
     public Sprite profileImage;
+    public string title;
     [TextArea(2, 10)] public string text;
     public DialogData[] nextDialog;
 }

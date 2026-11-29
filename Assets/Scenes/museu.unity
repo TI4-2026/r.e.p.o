@@ -237635,6 +237635,7 @@ GameObject:
   - component: {fileID: 726514934}
   - component: {fileID: 726514936}
   - component: {fileID: 726514935}
+  - component: {fileID: 726514937}
   m_Layer: 6
   m_Name: Puzzle1_INICIO
   m_TagString: Untagged
@@ -237692,6 +237693,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.917165, y: 0.020174205, z: 3.2876384}
   m_Center: {x: 1.498268, y: -0.5869428, z: -3.2327476}
+--- !u!114 &726514937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726514933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ebe18ad095fe04ca1c19efc94eca98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForcedTimeTravel
+  changetoFuture: 1
 --- !u!1001 &726570252
 PrefabInstance:
   m_ObjectHideFlags: 0

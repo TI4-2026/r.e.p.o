@@ -18,6 +18,7 @@ public class DialogManager : MonoBehaviour
 
 
     public TMP_Text texto;
+    public TMP_Text nome;
     public Image spriteProfile;
     public DialogData dialog;
     public GameObject dialogBox;
@@ -64,7 +65,7 @@ public class DialogManager : MonoBehaviour
         }
         //Debug.Log("Texto recebido: " + dialog.text);
         dialogoAberto = true;   
-        MostrarTextoAnimado(dialog.text, dialog.profileImage);
+        MostrarTextoAnimado(dialog.text, dialog.profileImage, dialog.title);
     }
     public void Proximo(InputAction.CallbackContext context)
     {
@@ -89,7 +90,7 @@ public class DialogManager : MonoBehaviour
         else
         {
             dialog = dialog.nextDialog[0];
-            MostrarTextoAnimado(dialog.text, dialog.profileImage);
+            MostrarTextoAnimado(dialog.text, dialog.profileImage, dialog.title);
         }
         }
     }
@@ -106,10 +107,10 @@ public class DialogManager : MonoBehaviour
             return;
         }
         dialog = dialog.nextDialog[1];
-        MostrarTextoAnimado(dialog.text, dialog.profileImage);
+        MostrarTextoAnimado(dialog.text, dialog.profileImage, dialog.title);
         }
     }
-     void MostrarTextoAnimado(string novoTexto, Sprite sprite)
+     void MostrarTextoAnimado(string novoTexto, Sprite sprite, string title)
     {
         if (tweenAtual != null)
             LeanTween.cancel(gameObject);
@@ -117,6 +118,7 @@ public class DialogManager : MonoBehaviour
         StopAllCoroutines();
 
         spriteProfile.sprite = sprite;
+        nome.text = title;
         textoAtualCompleto = novoTexto;
         animandoTexto = true;
 

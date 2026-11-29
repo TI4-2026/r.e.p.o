@@ -19189,7 +19189,6 @@ Transform:
   - {fileID: 960527219}
   - {fileID: 1408383378}
   - {fileID: 5394957}
-  - {fileID: 1887973451}
   - {fileID: 556789314}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -22307,7 +22306,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 533590246834544127, guid: c5da2325671ad354186cef998feacadc, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7291311433961083084, guid: c5da2325671ad354186cef998feacadc, type: 3}
       propertyPath: m_Pivot.x
@@ -54051,6 +54050,7 @@ GameObject:
   - component: {fileID: 1152317942}
   - component: {fileID: 1152317944}
   - component: {fileID: 1152317943}
+  - component: {fileID: 1152317945}
   m_Layer: 6
   m_Name: Primeiro_Inimigo
   m_TagString: Untagged
@@ -54108,6 +54108,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5902353, y: 0.012960435, z: 2.704974}
   m_Center: {x: 0.25519356, y: -0.5905498, z: -2.1403797}
+--- !u!114 &1152317945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152317941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ebe18ad095fe04ca1c19efc94eca98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForcedTimeTravel
+  changetoFuture: 1
 --- !u!1001 &1159217033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56975,6 +56988,7 @@ Transform:
   m_Children:
   - {fileID: 808840489}
   - {fileID: 1152317942}
+  - {fileID: 1887973451}
   m_Father: {fileID: 1461867403}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1215504334
@@ -86300,7 +86314,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1724373748}
-  m_Father: {fileID: 472335884}
+  m_Father: {fileID: 1212503712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1887973452
 MonoBehaviour:
