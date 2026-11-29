@@ -61600,6 +61600,7 @@ GameObject:
   - component: {fileID: 182473392}
   - component: {fileID: 182473394}
   - component: {fileID: 182473393}
+  - component: {fileID: 182473395}
   m_Layer: 6
   m_Name: TimestopRemark
   m_TagString: Untagged
@@ -61655,8 +61656,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.35229397, y: 0.0690946, z: 3.6527202}
-  m_Center: {x: 0.6449217, y: -0.6727464, z: -3.5493724}
+  m_Size: {x: 0.8968326, y: 0.0690946, z: 3.6527202}
+  m_Center: {x: 0.37265345, y: -0.6727464, z: -3.5493724}
+--- !u!114 &182473395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 182473391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ebe18ad095fe04ca1c19efc94eca98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForcedTimeTravel
+  changetoFuture: 1
 --- !u!1001 &182595313
 PrefabInstance:
   m_ObjectHideFlags: 0
