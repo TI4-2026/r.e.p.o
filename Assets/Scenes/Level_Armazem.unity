@@ -6529,12 +6529,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4420632344708239137, guid: 9f100a6635b96114fbb120f6ebabd71c, type: 3}
   m_PrefabInstance: {fileID: 172681033}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &172681035 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2646676395974069671, guid: 9f100a6635b96114fbb120f6ebabd71c, type: 3}
+  m_PrefabInstance: {fileID: 172681033}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &172681038 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1463231044258399484, guid: 9f100a6635b96114fbb120f6ebabd71c, type: 3}
   m_PrefabInstance: {fileID: 172681033}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 172681035}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83b575af7e62ac34ab51e976aeb40add, type: 3}
@@ -33842,6 +33847,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &739710053 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4447283614543599031, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+  m_PrefabInstance: {fileID: 739710051}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fceb0a5134a87c4499145e4e64f120b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hud
 --- !u!1001 &740456853
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95158,9 +95174,9 @@ MonoBehaviour:
   firstKeyDialog: {fileID: 11400000, guid: 65b1fea421a05cf4ab376a5b023c932d, type: 2}
   secondKeyDialog: {fileID: 11400000, guid: 0d5990eb90ae7f24cb3eff787925d7fd, type: 2}
   thirdKeyDialog: {fileID: 11400000, guid: 12dddfeb366b25e4bb4060c4ff5606b4, type: 2}
-  Hud: {fileID: 0}
+  Hud: {fileID: 739710053}
   checkpoint: {fileID: 0}
-  player: {fileID: 0}
+  player: {fileID: 172681035}
 --- !u!4 &2138813441
 Transform:
   m_ObjectHideFlags: 0

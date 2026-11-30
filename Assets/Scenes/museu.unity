@@ -174914,6 +174914,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 535998933}
+  - component: {fileID: 535998935}
+  - component: {fileID: 535998934}
   m_Layer: 0
   m_Name: spawn
   m_TagString: Untagged
@@ -174936,6 +174938,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &535998934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535998932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b088172e7475b84eaba637958b3b3a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PC_CheckpointBehavior
+  checkpointPriority: -1
+--- !u!65 &535998935
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535998932}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 30, y: 10, z: 30}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &536080193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -478802,6 +478838,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+--- !u!114 &1483312929 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4447283614543599031, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+  m_PrefabInstance: {fileID: 1483312928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fceb0a5134a87c4499145e4e64f120b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hud
 --- !u!4 &1483576678 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3854833335445922436, guid: 063cd24a053164247a5856c0de2aca33, type: 3}
@@ -575614,7 +575661,7 @@ MonoBehaviour:
   firstKeyDialog: {fileID: 11400000, guid: 65b1fea421a05cf4ab376a5b023c932d, type: 2}
   secondKeyDialog: {fileID: 11400000, guid: 0d5990eb90ae7f24cb3eff787925d7fd, type: 2}
   thirdKeyDialog: {fileID: 11400000, guid: 12dddfeb366b25e4bb4060c4ff5606b4, type: 2}
-  Hud: {fileID: 0}
+  Hud: {fileID: 1483312929}
   checkpoint: {fileID: 0}
   player: {fileID: 132781776}
 --- !u!4 &1769461740
