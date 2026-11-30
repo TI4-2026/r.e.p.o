@@ -542,7 +542,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e9e5003f8929fa4cb94071cda2ef28b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2018597299}
   m_SourcePrefab: {fileID: 100100000, guid: 5e9e5003f8929fa4cb94071cda2ef28b, type: 3}
 --- !u!4 &5832728 stripped
 Transform:
@@ -84379,7 +84382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1185859743056670715, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1273609410727397991, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Mesh
@@ -84515,7 +84518,7 @@ PrefabInstance:
       objectReference: {fileID: 1166248549}
     - target: {fileID: 3930987977037792455, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4147772542729172425, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_IsActive
@@ -84567,7 +84570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5134804345161576807, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5463743451270578896, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Mesh
@@ -84595,11 +84598,11 @@ PrefabInstance:
       objectReference: {fileID: 1783524668}
     - target: {fileID: 6374772965282723119, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6585624701222792932, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6639385552695074346, guid: 1ce18c06f9e9a864cade7b87eeeae9bb, type: 3}
       propertyPath: m_IsActive
@@ -143468,6 +143471,33 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &2018597298 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e9e5003f8929fa4cb94071cda2ef28b, type: 3}
+  m_PrefabInstance: {fileID: 5832727}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2018597299
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018597298}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b78288d72fc050d4488622765fcd049b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!43 &2022945875
 Mesh:
   m_ObjectHideFlags: 0
@@ -150376,7 +150406,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2120371613
 Transform:
   m_ObjectHideFlags: 0
