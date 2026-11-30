@@ -51,7 +51,7 @@ public abstract class ChasePlayer : MonoBehaviour, ITimeAffectable
 
             LookAtPlayer(direction);
             Move(direction);
-            if(!soundInCooldown)
+            if(!soundInCooldown&&timeMultiplier!=0)
                 StartCoroutine(PlaySound());
         }
         else
@@ -145,7 +145,7 @@ public abstract class ChasePlayer : MonoBehaviour, ITimeAffectable
     {
         soundInCooldown = true;
         MusicManager.PlaySound(soundEffect, transform.position);
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(30f);
         soundInCooldown = false;
     }
 }
