@@ -133,7 +133,7 @@ public class PlayerLife : MonoBehaviour
         isDead = true;
         StopAllCoroutines();
         isKnockedBack = false;
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
 
         if (playerInteraction != null)
         {
@@ -145,19 +145,9 @@ public class PlayerLife : MonoBehaviour
             playerMovement.SetMovementEnabled(false);
         }
 
-        StartCoroutine(I_GameOver());
-    }
-    
-    private IEnumerator I_GameOver()
-    {
         if (InfoManager.Instance != null)
         {
             InfoManager.Instance.SetGameOver(true);
         }
-        yield return new WaitForSecondsRealtime(3f);
-
-        Time.timeScale = 1f;
-        Scene scene = SceneManager.GetActiveScene();
-        SceneManager.LoadSceneAsync(scene.name);
     }
 }

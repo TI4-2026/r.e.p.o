@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class InfoManager : MonoBehaviour
@@ -87,6 +88,13 @@ public class InfoManager : MonoBehaviour
             canvas.sortingOrder = 0;
         }
         victoryPanel.SetActive(enabled);
+    }
+
+    public void Retry()
+    {
+        Time.timeScale = 1f;
+        Scene scene = SceneManager.GetActiveScene();
+        SceneManager.LoadSceneAsync(scene.name);
     }
 
     // -------------- Private Methods --------------
