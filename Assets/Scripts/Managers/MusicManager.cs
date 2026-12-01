@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -10,6 +11,7 @@ public class MusicManager : MonoBehaviour//singleton
     private float fadeDuration = 1f;
     public AudioMixerGroup sfxMixer;
     public static AudioMixerGroup sfxMixerGroup;
+    public static float soundCooldown;
 
     private void Awake()
     {
@@ -82,7 +84,8 @@ public class MusicManager : MonoBehaviour//singleton
 
     public static void PlaySound(AudioClip clip, Vector2 position)
     {
-        if (clip == null) return;
+        if (Time.unscaledTime - soundCooldown < 0.1f) return;
+        soundCooldown = Time.unscaledTime;
 
         GameObject tempGO = new GameObject("TempAudio");
         tempGO.transform.position = position;
