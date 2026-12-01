@@ -25,6 +25,7 @@ public class InfoManager : MonoBehaviour
     [SerializeField] private GameObject cardPrefab;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject victoryPanel;
+    private Canvas canvas;
 
     private List<GameObject> cardsActive;
 
@@ -33,6 +34,7 @@ public class InfoManager : MonoBehaviour
     private void Start()
     {
         cardsActive = new List<GameObject>();
+        canvas = GetComponent<Canvas>();
         
         gameOverPanel.SetActive(false);
         victoryPanel.SetActive(false);
@@ -63,11 +65,27 @@ public class InfoManager : MonoBehaviour
 
     public void SetGameOver(bool enabled)
     {
+        if (enabled)
+        {
+            canvas.sortingOrder = 2;
+        }
+        else
+        {
+            canvas.sortingOrder = 0;
+        }
         gameOverPanel.SetActive(enabled);
     }
     
     public void SetVictory(bool enabled)
     {
+        if (enabled)
+        {
+            canvas.sortingOrder = 2;
+        }
+        else
+        {
+            canvas.sortingOrder = 0;
+        }
         victoryPanel.SetActive(enabled);
     }
 

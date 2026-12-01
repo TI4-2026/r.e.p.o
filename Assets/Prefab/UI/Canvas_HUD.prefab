@@ -1249,7 +1249,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &6656855592788033906
 MonoBehaviour:
@@ -1755,6 +1755,10 @@ PrefabInstance:
       value: PauseMenu
       objectReference: {fileID: 0}
     - target: {fileID: 3492886746114854598, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 8411983034431467225}
+    - target: {fileID: 3492886746114854598, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -1807,6 +1811,10 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5312213932357740024, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 2094648479437908410}
+    - target: {fileID: 5312213932357740024, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1941839111369311846}
@@ -1814,6 +1822,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: GoToMainMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 6223010922493150268, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 1970593793144638642}
     - target: {fileID: 6223010922493150268, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1944,6 +1956,28 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6278328779081384574, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
   m_PrefabInstance: {fileID: 5140670646262361200}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1970593793144638642 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6633696879954043074, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+  m_PrefabInstance: {fileID: 5140670646262361200}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &2094648479437908410 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6505162718520772042, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+  m_PrefabInstance: {fileID: 5140670646262361200}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &3183471023427088884 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7744681386310638980, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
@@ -1964,6 +1998,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2766431939992550896, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
   m_PrefabInstance: {fileID: 5140670646262361200}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8411983034431467225 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3740814222357463721, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
+  m_PrefabInstance: {fileID: 5140670646262361200}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &8645711625592805162 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3507433699171007322, guid: 38912e674b60bf6488ba08e2af535f52, type: 3}
