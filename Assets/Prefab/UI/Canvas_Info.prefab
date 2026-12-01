@@ -120,7 +120,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6529953019546706477}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1941839111369311846, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+        m_TargetAssemblyTypeName: Pause, Assembly-CSharp
+        m_MethodName: GoToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &356153822430312462
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,7 +629,7 @@ MonoBehaviour:
   maxActivesCards: 3
   cardList: {fileID: 8916638662342486116}
   cardPrefab: {fileID: 813599350298768090, guid: f360e3bd000e81a468f497d001417ee0, type: 3}
-  gameOverPanel: {fileID: 0}
+  gameOverPanel: {fileID: 8169561021781846445}
   victoryPanel: {fileID: 6745070990145126067}
 --- !u!1 &574196395269308750
 GameObject:
@@ -2051,7 +2063,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7309267833915560693
 RectTransform:
   m_ObjectHideFlags: 0

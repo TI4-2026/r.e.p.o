@@ -322846,6 +322846,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 321232592578785782, guid: c5da2325671ad354186cef998feacadc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1483312931}
+    - target: {fileID: 321232592578785782, guid: c5da2325671ad354186cef998feacadc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GoToMainMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 533590246834544127, guid: c5da2325671ad354186cef998feacadc, type: 3}
       propertyPath: m_Name
       value: Canvas_Info
@@ -478977,6 +478985,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2792773801609523927, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -13.75293
+      objectReference: {fileID: 0}
     - target: {fileID: 3046538426732282158, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -13.753052
@@ -479005,6 +479017,14 @@ PrefabInstance:
       propertyPath: timeTravelEffect
       value: 
       objectReference: {fileID: 633184737}
+    - target: {fileID: 4973353068594774393, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4973353068594774393, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5400156767998912488, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -13.753052
@@ -479053,6 +479073,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fceb0a5134a87c4499145e4e64f120b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hud
+--- !u!114 &1483312931 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1941839111369311846, guid: 5453dac144e5ba547ab8346c8f2eb94b, type: 3}
+  m_PrefabInstance: {fileID: 1483312928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b3654a62a8a284d9fa746a2a5e40ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pause
 --- !u!4 &1483576678 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3854833335445922436, guid: 063cd24a053164247a5856c0de2aca33, type: 3}
