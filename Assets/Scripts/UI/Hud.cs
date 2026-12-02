@@ -19,6 +19,7 @@ public class Hud : MonoBehaviour
     [SerializeField] private Slider timeTravelCooldownSlider;
     [SerializeField] private Image timeTravelFill;
     [SerializeField] private Image timeTravelBackground;
+    [SerializeField] private Image timeTravelIcon;
     [SerializeField] Color timeTravelDisabledColor;
     private Color _timeTravelDefaultColor;
     UIGlitch glitch;
@@ -152,12 +153,14 @@ public class Hud : MonoBehaviour
     {
         timeTravelBackground.color = _timeTravelDefaultColor;
         timeTravelFill.color = _timeTravelDefaultColor;
+        timeTravelIcon.color = _timeTravelDefaultColor;
     }
 
     public void DisableTimeTravelSlider()
     {
         timeTravelBackground.color = timeTravelDisabledColor;
         timeTravelFill.color = timeTravelDisabledColor;
+        timeTravelIcon.color = timeTravelDisabledColor;
     }
 
     public void ShowMoveObjectPrompt(bool isCarrying)
