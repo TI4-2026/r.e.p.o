@@ -85209,8 +85209,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimeTravel
   futureSO: {fileID: 721641257}
   pastSO: {fileID: 911620044}
-  deathDialogInitial: {fileID: 0}
-  deathDialogs: []
+  deathDialogInitial: {fileID: 11400000, guid: 6b25764f92c52c3428b21d16428c5d62, type: 2}
+  deathDialogs:
+  - {fileID: 11400000, guid: b28ec47cd9887bb4c861b5a2cb67d28e, type: 2}
+  - {fileID: 11400000, guid: 22d8dd1527312da4dad97f46f589bed3, type: 2}
+  - {fileID: 11400000, guid: f42531b48af02fb4b9888bec75609f49, type: 2}
   transitionFadeDuration: 0.6
   PlayerAnim: {fileID: 172681039}
 --- !u!4 &1838327872

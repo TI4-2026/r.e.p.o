@@ -175,7 +175,7 @@ public class TimeTravel : MonoBehaviour
             if (_playerCollisionSelf.CheckPlayerInsideObject(restartPlayer: true, showBlackFade: false))
             {
                 playersCollisionDeath++;
-                
+                Debug.Log(playersCollisionDeath + "PlayerCollisionDeath");
                 switch (playersCollisionDeath)
                 {
                     case 1:

@@ -16,9 +16,8 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Destroy(Instance.gameObject);
-            Instance = this;
-            return;
+            Instance.spawn = this.spawn;
+            Destroy(this.gameObject);
         }
 
         if (Hud == null)
