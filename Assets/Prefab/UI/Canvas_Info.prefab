@@ -295,6 +295,9 @@ MonoBehaviour:
   bloomIntensity: 2
   bloomSize: 80
   whiteHot: 0.35
+  haloOffset: {x: 0, y: 0}
+  haloSizeAdjust: {x: 0, y: 0}
+  haloScale: {x: 1, y: 1}
   pulse: 0
   pulseSpeed: 2
   pulseAmount: 0.25
@@ -1194,6 +1197,7 @@ GameObject:
   - component: {fileID: 5731754142582067173}
   - component: {fileID: 1776716044629652491}
   - component: {fileID: 6322366859448612700}
+  - component: {fileID: 9084633090364905179}
   m_Layer: 5
   m_Name: Frame
   m_TagString: Untagged
@@ -1258,6 +1262,41 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9084633090364905179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3687451744598435781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324a8a8a7266dee4c99086865f3d85f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGlow
+  controlElementColor: 1
+  elementColor: {r: 1, g: 0, b: 0, a: 1}
+  glowColor: {r: 1, g: 0.26404357, b: 0.25098038, a: 1}
+  glowIntensity: 4
+  glowSize: 24
+  glowFalloff: 1.39
+  useNativeTmpGlow: 0
+  textGlowInner: 0.353
+  textGlowOffset: 0.35
+  bloomIntensity: 2
+  bloomSize: 80
+  whiteHot: 0.277
+  haloOffset: {x: -15.01, y: -60.23}
+  haloSizeAdjust: {x: 0, y: 0}
+  haloScale: {x: 0.54, y: 0.54}
+  pulse: 0
+  pulseSpeed: 2
+  pulseAmount: 0.25
+  quality: 0.5
+  blurIterations: 2
+  maxTextureSize: 512
+  blurShader: {fileID: 4800000, guid: 8fadc827862639d4a8c70740e60f89f5, type: 3}
+  displayShader: {fileID: 4800000, guid: 9bbdf7d2f841a5548b410644291389c1, type: 3}
 --- !u!1 &4527472991276945318
 GameObject:
   m_ObjectHideFlags: 0
@@ -1406,6 +1445,7 @@ GameObject:
   - component: {fileID: 8797646025673513292}
   - component: {fileID: 1763015577484471410}
   - component: {fileID: 7747064073015771775}
+  - component: {fileID: 4301384545333130108}
   m_Layer: 5
   m_Name: Frame
   m_TagString: Untagged
@@ -1470,6 +1510,41 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4301384545333130108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5612545477116002654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324a8a8a7266dee4c99086865f3d85f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGlow
+  controlElementColor: 1
+  elementColor: {r: 0.85, g: 1, b: 1, a: 1}
+  glowColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  glowIntensity: 4
+  glowSize: 24
+  glowFalloff: 1.84
+  useNativeTmpGlow: 0
+  textGlowInner: 0.272
+  textGlowOffset: 0.47
+  bloomIntensity: 2
+  bloomSize: 80
+  whiteHot: 0.293
+  haloOffset: {x: 0, y: 0}
+  haloSizeAdjust: {x: 0, y: 0}
+  haloScale: {x: 0.938, y: 0.92}
+  pulse: 0
+  pulseSpeed: 2
+  pulseAmount: 0.25
+  quality: 0.5
+  blurIterations: 2
+  maxTextureSize: 512
+  blurShader: {fileID: 4800000, guid: 8fadc827862639d4a8c70740e60f89f5, type: 3}
+  displayShader: {fileID: 4800000, guid: 9bbdf7d2f841a5548b410644291389c1, type: 3}
 --- !u!1 &6190103733624214816
 GameObject:
   m_ObjectHideFlags: 0

@@ -116,10 +116,10 @@ Shader "UI/GlowAdditive"
                 // Energia total de luz (como o Bloom Intensity do Volume).
                 half x = tight * _Intensity + wide * _BloomIntensity;
 
-                // Curva de exposição: intensidades altas ficam luminosas em vez de chapar em 1.
+                // Curva de exposicao: intensidades altas ficam luminosas em vez de chapar em 1.
                 half t = 1.0h - exp(-x);
 
-                // Super-exposição: onde a energia passa de 1, o centro "estoura" para branco.
+                // Super-exposicao: onde a energia passa de 1, o centro "estoura" para branco.
                 half hot = saturate((x - 1.0h) * _WhiteHot);
 
                 half3 rgb = lerp(_GlowColor.rgb * t, half3(t, t, t), hot);

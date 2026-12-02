@@ -1,15 +1,21 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using UnityEditor;
+#endif
 
 /// <summary>
-/// Glow + bloom LOCAL para elementos de UI (Painel, Botão, Texto TMP, Image, RawImage).
+/// Glow + bloom LOCAL para elementos de UI (Texto TMP, Painel, Botão, Image, RawImage).
 /// Não usa Volume / pós-processamento, então não afeta a cena nem outros elementos.
 ///
-/// - TextMeshPro: usa o Glow e o Underlay nativos do shader "TextMeshPro/Distance Field"
-///   (numa instância de material só desse texto).
-/// - Image / Painel / Botão / RawImage / objeto sem Graphic: cria um filho "UIGlow_Halo"
-///   com a silhueta borrada (aditiva) atrás do elemento.
+/// - Texto TMP: desenha as letras num RenderTexture, borra e soma como luz (halo largo).
+///   Opcionalmente usa o Glow nativo do TMP (useNativeTmpGlow).
+/// - Image / Painel / Botão / RawImage: usa a silhueta (alpha) do sprite.
+///
+/// O halo é um filho escondido "UIGlow_Halo". Posição, tamanho e escala dele podem ser
+/// ajustados à mão em "Ajuste manual do halo".
 /// </summary>
 [ExecuteAlways]
 [DisallowMultipleComponent]
@@ -19,12 +25,12 @@ public class UIGlow : MonoBehaviour
 {
     const string HaloName = "UIGlow_Halo";
 
-    [Header("Cor do elemento (o núcleo que brilha)")]
-    [Tooltip("Se ligado, o script pinta o Graphic (texto/imagem) com a cor abaixo, mantendo o alpha.")]
+    [Header("Cor do elemento")]
+    [Tooltip("Se ligado, o script pinta o texto ou a imagem com a cor abaixo, mantendo o alpha.")]
     public bool controlElementColor = true;
     public Color elementColor = new Color(0.85f, 1f, 1f, 1f);
 
-    [Header("Glow (brilho junto do elemento)")]
+    [Header("Glow")]
     [ColorUsage(false, true)] public Color glowColor = new Color(0.25f, 0.95f, 1f, 1f);
     [Min(0f)] public float glowIntensity = 4f;
     [Tooltip("Raio do glow em unidades de UI.")]
@@ -33,31 +39,34 @@ public class UIGlow : MonoBehaviour
     [Range(0.25f, 4f)] public float glowFalloff = 1f;
 
     [Header("Texto TMP")]
-    [Tooltip("Desligado (padrão): o texto ganha o mesmo halo de luz borrado das imagens, sem limite de padding. Ligado: usa o Glow nativo do shader TMP (limitado pelo padding da fonte).")]
+    [Tooltip("Desligado: o texto ganha o mesmo halo de luz borrado das imagens, sem limite de padding. Ligado: usa o Glow nativo do shader TMP, limitado pelo padding da fonte.")]
     public bool useNativeTmpGlow = false;
     [Tooltip("Só no modo nativo: brilho que entra pela borda das letras.")]
     [Range(0f, 1f)] public float textGlowInner = 0.4f;
     [Tooltip("Só no modo nativo: empurra o glow para fora.")]
     [Range(-1f, 1f)] public float textGlowOffset = 0.15f;
 
-    [Header("Bloom (halo largo e suave)")]
+    [Header("Bloom")]
     [Min(0f)] public float bloomIntensity = 2f;
     [Min(0f)] public float bloomSize = 80f;
-    [Tooltip("Quanto o centro 'estoura' para branco quando a luz passa de 1 (Image/Painel/Botão).")]
+    [Tooltip("Quanto o centro 'estoura' para branco quando a luz passa de 1.")]
     [Range(0f, 1f)] public float whiteHot = 0.35f;
 
-    [Header("Animação")]
-    public bool pulse;
-    [Min(0f)] public float pulseSpeed = 2f;
-    [Range(0f, 1f)] public float pulseAmount = 0.25f;
+    [Header("Ajuste manual do halo")]
+    [Tooltip("Move o halo inteiro, em unidades de UI. X para a direita, Y para cima.")]
+    public Vector2 haloOffset = Vector2.zero;
+    [Tooltip("Soma ou tira largura e altura do halo, em unidades de UI. Valores negativos encolhem. Ex.: X = -40 deixa o halo 40 mais estreito.")]
+    public Vector2 haloSizeAdjust = Vector2.zero;
+    [Tooltip("Multiplica a largura e a altura do halo a partir do centro dele. 1 = normal.")]
+    public Vector2 haloScale = Vector2.one;
 
-    [Header("Qualidade (só Image / Painel / Botão / RawImage)")]
+    [Header("Qualidade")]
     [Tooltip("Texels por unidade de UI. Menor = mais leve e mais suave.")]
     [Range(0.1f, 1f)] public float quality = 0.5f;
     [Range(1, 4)] public int blurIterations = 2;
     [SerializeField] int maxTextureSize = 512;
 
-    [Header("Shaders (preenchidos automaticamente)")]
+    [Header("Shaders")]
     [SerializeField] Shader blurShader;
     [SerializeField] Shader displayShader;
 
@@ -84,6 +93,7 @@ public class UIGlow : MonoBehaviour
     Material _displayMat;
     RenderTexture _rtTight;
     RenderTexture _rtWide;
+    float _pad; // margem (em unidades de UI) usada na última reconstrução da textura
     int _signature = int.MinValue;
     bool _dirty = true;
 
@@ -91,6 +101,16 @@ public class UIGlow : MonoBehaviour
 
     /// <summary>Força reconstrução (use se trocar sprite/tamanho por script).</summary>
     public void MarkDirty() => _dirty = true;
+
+    /// <summary>Zera posição, tamanho e escala manuais do halo.</summary>
+    [ContextMenu("Resetar ajuste manual do halo")]
+    public void ResetHaloAdjust()
+    {
+        haloOffset = Vector2.zero;
+        haloSizeAdjust = Vector2.zero;
+        haloScale = Vector2.one;
+        ApplyHaloTransform();
+    }
 
     // ------------------------------------------------------------ Unity msgs
 
@@ -175,20 +195,13 @@ public class UIGlow : MonoBehaviour
         _tmp.SetVerticesDirty();
     }
 
-    float PulseFactor()
-    {
-        if (!pulse) return 1f;
-        float s = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseSpeed);
-        return 1f - pulseAmount * s;
-    }
-
     float CanvasScale()
     {
         Canvas c = _graphic != null ? _graphic.canvas : GetComponentInParent<Canvas>();
         return c != null ? Mathf.Max(0.01f, c.scaleFactor) : 1f;
     }
 
-    // ------------------------------------------------------------ TextMeshPro
+    // ------------------------------------------------------------ TextMeshPro (modo nativo)
 
     Material GetTmpMaterial()
     {
@@ -218,14 +231,13 @@ public class UIGlow : MonoBehaviour
         }
 
         _tmpTouched = true;
-        float k = PulseFactor();
         Color c = glowColor;
 
         bool glowOn = glowIntensity > 0f && glowSize > 0f;
         SetKeyword(m, "GLOW_ON", glowOn);
         if (glowOn)
         {
-            float g = glowIntensity * k;
+            float g = glowIntensity;
             m.SetColor("_GlowColor", new Color(c.r * g, c.g * g, c.b * g, 1f));
             m.SetFloat("_GlowOffset", textGlowOffset);
             m.SetFloat("_GlowInner", textGlowInner);
@@ -239,7 +251,7 @@ public class UIGlow : MonoBehaviour
         if (bloomOn)
         {
             m.DisableKeyword("UNDERLAY_INNER");
-            float b = bloomIntensity * k;
+            float b = bloomIntensity;
             float boost = Mathf.Max(1f, b);
             m.SetColor("_UnderlayColor", new Color(c.r * boost, c.g * boost, c.b * boost, Mathf.Clamp01(b)));
             m.SetFloat("_UnderlayOffsetX", 0f);
@@ -259,7 +271,7 @@ public class UIGlow : MonoBehaviour
         _dirty = false;
     }
 
-    // ------------------------------------------------- Image / Painel / Botão
+    // ------------------------------------------------- Halo (texto, Image, Painel, Botão)
 
     void ApplyHalo()
     {
@@ -284,6 +296,7 @@ public class UIGlow : MonoBehaviour
             _dirty = false;
         }
 
+        ApplyHaloTransform();
         UpdateHaloMaterial();
     }
 
@@ -361,6 +374,7 @@ public class UIGlow : MonoBehaviour
         EnsureHalo();
 
         float pad = Mathf.Max(glowSize, bloomSize);
+        _pad = pad;
         float totalW = r.width + 2f * pad;
         float totalH = r.height + 2f * pad;
 
@@ -403,20 +417,34 @@ public class UIGlow : MonoBehaviour
 
         RenderTexture.active = prev;
 
-        // Halo cobre o retângulo do elemento + margem.
         var ht = (RectTransform)_haloGO.transform;
         ht.anchorMin = Vector2.zero;
         ht.anchorMax = Vector2.one;
         ht.pivot = new Vector2(0.5f, 0.5f);
-        ht.offsetMin = new Vector2(-pad, -pad);
-        ht.offsetMax = new Vector2(pad, pad);
-        ht.localScale = Vector3.one;
         ht.localRotation = Quaternion.identity;
 
         _halo.texture = _rtTight;
         _displayMat.SetTexture(IdBloomTex, _rtWide);
         _halo.material = _displayMat;
         _halo.SetMaterialDirty();
+
+        ApplyHaloTransform();
+    }
+
+    // Posição / tamanho / escala do halo. Vale na hora, sem reconstruir a textura.
+    void ApplyHaloTransform()
+    {
+        if (_haloGO == null) return;
+
+        var ht = (RectTransform)_haloGO.transform;
+        Vector2 half = haloSizeAdjust * 0.5f;
+        Vector2 min = new Vector2(-_pad, -_pad) - half + haloOffset;
+        Vector2 max = new Vector2(_pad, _pad) + half + haloOffset;
+        var scale = new Vector3(Mathf.Max(0.01f, haloScale.x), Mathf.Max(0.01f, haloScale.y), 1f);
+
+        if (ht.offsetMin != min) ht.offsetMin = min;
+        if (ht.offsetMax != max) ht.offsetMax = max;
+        if (ht.localScale != scale) ht.localScale = scale;
     }
 
     // Desenha o mesh do texto TMP (com o próprio shader SDF) no RT. Só o alpha importa.
@@ -478,10 +506,9 @@ public class UIGlow : MonoBehaviour
     {
         if (_halo == null || _displayMat == null) return;
 
-        float k = PulseFactor();
         _displayMat.SetColor(IdColor, glowColor);
-        _displayMat.SetFloat(IdIntensity, glowIntensity * k);
-        _displayMat.SetFloat(IdBloomIntensity, bloomIntensity * k);
+        _displayMat.SetFloat(IdIntensity, glowIntensity);
+        _displayMat.SetFloat(IdBloomIntensity, bloomIntensity);
         _displayMat.SetFloat(IdFalloff, glowFalloff);
         _displayMat.SetFloat(IdWhiteHot, whiteHot);
 
@@ -589,3 +616,76 @@ public class UIGlow : MonoBehaviour
         else DestroyImmediate(o);
     }
 }
+
+#if UNITY_EDITOR
+// Inspector em PT-BR. Só troca o texto exibido (os nomes dos campos não mudam),
+// então nenhum valor já configurado na cena se perde. Termos como Glow, Bloom,
+// Halo e Falloff ficam como são.
+[CustomEditor(typeof(UIGlow))]
+[CanEditMultipleObjects]
+class UIGlowInspector : Editor
+{
+    static readonly Dictionary<string, string> Labels = new Dictionary<string, string>
+    {
+        // Cor do elemento
+        { "controlElementColor", "Controlar Cor do Elemento" },
+        { "elementColor", "Cor do Elemento" },
+
+        // Glow
+        { "glowColor", "Cor do Glow" },
+        { "glowIntensity", "Intensidade do Glow" },
+        { "glowSize", "Tamanho do Glow" },
+        { "glowFalloff", "Atenuação do Glow" },
+
+        // Texto TMP
+        { "useNativeTmpGlow", "Usar Glow Nativo do TMP" },
+        { "textGlowInner", "Glow Interno do Texto" },
+        { "textGlowOffset", "Deslocamento do Glow do Texto" },
+
+        // Bloom
+        { "bloomIntensity", "Intensidade do Bloom" },
+        { "bloomSize", "Tamanho do Bloom" },
+        { "whiteHot", "Branco no Centro" },
+
+        // Ajuste manual do halo
+        { "haloOffset", "Posição do Halo" },
+        { "haloSizeAdjust", "Ajuste de Tamanho do Halo" },
+        { "haloScale", "Escala do Halo" },
+
+        // Qualidade
+        { "quality", "Qualidade" },
+        { "blurIterations", "Iterações do Blur" },
+        { "maxTextureSize", "Tamanho Máximo da Textura" },
+
+        // Shaders
+        { "blurShader", "Shader do Blur" },
+        { "displayShader", "Shader de Exibição" },
+    };
+
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+
+        SerializedProperty it = serializedObject.GetIterator();
+        bool enter = true;
+        while (it.NextVisible(enter))
+        {
+            enter = false;
+
+            if (it.propertyPath == "m_Script")
+            {
+                using (new EditorGUI.DisabledScope(true))
+                    EditorGUILayout.PropertyField(it, new GUIContent("Script"));
+                continue;
+            }
+
+            if (Labels.TryGetValue(it.name, out string label))
+                EditorGUILayout.PropertyField(it, new GUIContent(label, it.tooltip), true);
+            else
+                EditorGUILayout.PropertyField(it, true);
+        }
+
+        serializedObject.ApplyModifiedProperties();
+    }
+}
+#endif
