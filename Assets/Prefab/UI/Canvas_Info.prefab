@@ -144,6 +144,7 @@ GameObject:
   - component: {fileID: 5287421344569749616}
   - component: {fileID: 7069196379053034402}
   - component: {fileID: 4669888305723852981}
+  - component: {fileID: 2995885809141130617}
   m_Layer: 5
   m_Name: VictoryText
   m_TagString: Untagged
@@ -270,6 +271,38 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2995885809141130617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356153822430312462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324a8a8a7266dee4c99086865f3d85f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGlow
+  controlElementColor: 1
+  elementColor: {r: 0.85, g: 1, b: 1, a: 1}
+  glowColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  glowIntensity: 4
+  glowSize: 24
+  glowFalloff: 2.43
+  useNativeTmpGlow: 0
+  textGlowInner: 0.538
+  textGlowOffset: 0.23
+  bloomIntensity: 2
+  bloomSize: 80
+  whiteHot: 0.35
+  pulse: 0
+  pulseSpeed: 2
+  pulseAmount: 0.25
+  quality: 0.5
+  blurIterations: 2
+  maxTextureSize: 512
+  blurShader: {fileID: 4800000, guid: 8fadc827862639d4a8c70740e60f89f5, type: 3}
+  displayShader: {fileID: 4800000, guid: 9bbdf7d2f841a5548b410644291389c1, type: 3}
 --- !u!1 &393165222833632561
 GameObject:
   m_ObjectHideFlags: 0
