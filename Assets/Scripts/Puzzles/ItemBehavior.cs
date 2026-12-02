@@ -26,6 +26,7 @@ public class ItemBehavior : MonoBehaviour
             other.gameObject.GetComponent<PlayerInteraction>().EnableKeyOnAliceHand();
             other.gameObject.GetComponent<PlayerMovement>().SetMovementEnabled(false);
             keyModel.SetActive(false);
+            MusicManager.instance.PlayMusic(3);
 
             StartCoroutine(I_OnTriggerEnter());
         }
@@ -33,7 +34,15 @@ public class ItemBehavior : MonoBehaviour
 
     private IEnumerator I_OnTriggerEnter()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2.9f);
+        if (TimeTravel.isFuture)
+        {
+            MusicManager.instance.PlayMusic(1);
+        }
+        else
+        {
+            MusicManager.instance.PlayMusic(2);
+        }
         GameManager.Instance.StartKeyDialog();
         Destroy(gameObject);
     }
