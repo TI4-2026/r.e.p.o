@@ -66,15 +66,17 @@ public class InfoManager : MonoBehaviour
 
     public void SetGameOver(bool enabled)
     {
+        gameOverPanel.SetActive(enabled);
         if (enabled)
         {
             canvas.sortingOrder = 2;
+            UIGlitch glitch = gameOverPanel.GetComponent<UIGlitch>();
+            glitch.PlayGlitch();
         }
         else
         {
             canvas.sortingOrder = 0;
         }
-        gameOverPanel.SetActive(enabled);
     }
     
     public void SetVictory(bool enabled)
