@@ -151,27 +151,31 @@ public class PlayerCollisionSelf : MonoBehaviour
 
     public bool CheckPlayerInsideObject(bool restartPlayer=true, bool showBlackFade=true)
     {
-        Physics.OverlapSphereNonAlloc(
-        transform.position + characterController.center,
-        characterController.radius * 0.15f,
-        testColliders,
-        ~0,
-        QueryTriggerInteraction.Ignore
+        int hitCount = Physics.OverlapSphereNonAlloc(
+            transform.position + characterController.center,
+            characterController.radius * 0.15f,
+            testColliders,
+            ~0,
+            QueryTriggerInteraction.Ignore
         );
 
-        foreach (Collider col in testColliders)
+        bool collided = false;
+        for (int i = 0; i < hitCount; i++)
         {
-            if (col == null) continue;
+            Collider col = testColliders[i];
+            testColliders[i] = null;
+
+            if (collided || col == null) continue;
             if (col.transform.root == transform.root) continue;
-            
+
             if (restartPlayer && playerLife != null)
             {
                 GameManager.Instance.KillPlayer(gameObject, showBlackFade);
                 InfoManager.Instance.CreateCard(timeTravelCollisionWarning);
             }
-            return true;
+            collided = true;
         }
 
-        return false;
+        return collided;
     }
 }

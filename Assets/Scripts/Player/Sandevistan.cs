@@ -42,17 +42,21 @@ public class Sandevistan : MonoBehaviour
     
     // ------------------- Public Methods -------------------
     
-    public void ActivateTrailExternally()
+    public void ActivateTrailExternally(float durationOverride = -1f)
     {
         if (!isTrailActive)
         {
             isTrailActive = true;
-            StartCoroutine(ActivateTrail(activetime));
+            float duration = durationOverride >= 0f ? durationOverride : activetime;
+            StartCoroutine(ActivateTrail(duration));
         }
     }
 
     public void ClearTrailExternally()
     {
+        StopAllCoroutines();
+        isTrailActive = false;
+        skinnedMeshRenderer = null;
         ClearTrailObjects();
     }
     

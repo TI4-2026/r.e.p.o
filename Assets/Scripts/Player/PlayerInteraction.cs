@@ -19,7 +19,7 @@ public class PlayerInteraction: MonoBehaviour
     private PlayerMovement playerMovement;
 
     private bool isCursorLocked = true;
-    private bool isTimeTravelLocked = false;
+    private int timeTravelLockCount = 0;
 
     private GameObject moveObject;  
     private Action moveObjectEnable;
@@ -87,7 +87,7 @@ public class PlayerInteraction: MonoBehaviour
     public void OnChangeTime(InputAction.CallbackContext context)
     {
         if (!context.started) return;
-        if (isTimeTravelLocked) return;
+        if (timeTravelLockCount > 0) return;
         
         TimeTravel.Instance.OnChangeTime();
     }
@@ -110,12 +110,12 @@ public class PlayerInteraction: MonoBehaviour
 
     public void BlockTimeTravelInput()
     {
-        isTimeTravelLocked = true;
+        timeTravelLockCount++;
     }
 
     public void UnblockTimeTravelInput()
     {
-        isTimeTravelLocked = false;
+        timeTravelLockCount = Mathf.Max(0, timeTravelLockCount - 1);
     }
     
     public void UnlockCursor()
