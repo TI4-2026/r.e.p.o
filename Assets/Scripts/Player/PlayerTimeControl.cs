@@ -19,38 +19,56 @@ public class PlayerTimeControl : MonoBehaviour
     [SerializeField] private VolumeProfile normal;
     [SerializeField] private VolumeProfile timeStop;
 
-    private TimeManager timeManager;
-
+    private bool tempoParado = false;
     private bool podeUsarTimeStop = true;
 
+    private TimeManager timeManager;
     private Coroutine rotinaAtual;
 
     void Start()
     {
         timeManager = TimeManager.Instance;
 
-        slider.maxValue = cooldown;
-        slider.value = cooldown;
-
+        AtualizarSlider(cooldown, cooldown);
         globalVolume.sharedProfile = normal;
+    }
+
+    void AtualizarSlider(float valor, float valorMax)
+    {
+        slider.minValue = 0f;
+        slider.maxValue = valorMax;
+        slider.value = Mathf.Clamp(valor, 0f, valorMax);
     }
 
     public void TimeStop(InputAction.CallbackContext context)
     {
-        if (context.performed && podeUsarTimeStop)
+        if (!context.performed)
+            return;
+
+        // Se o tempo já estiver parado, encerra o efeito.
+        if (tempoParado)
+        {
+            if (rotinaAtual != null)
+            {
+                StopCoroutine(rotinaAtual);
+            }
+
+            rotinaAtual = StartCoroutine(ChangeBack(0f));
+        }
+        // Se estiver disponível, ativa o Time Stop.
+        else if (podeUsarTimeStop)
         {
             podeUsarTimeStop = false;
+            tempoParado = true;
+
             timeManager.SetTimeMultiplier(0f);
 
             globalVolume.sharedProfile = timeStop;
             GameManager.Instance.Hud.TimeChangeEffect(2f, false);
 
+            AtualizarSlider(tempoTimeStop, tempoTimeStop);
+
             rotinaAtual = StartCoroutine(ChangeBack(tempoTimeStop));
-        }
-        else if(context.performed)
-        {
-            StopCoroutine(rotinaAtual);
-            rotinaAtual = StartCoroutine(ChangeBack(0f));
         }
     }
 
@@ -60,24 +78,22 @@ public class PlayerTimeControl : MonoBehaviour
         {
             tempoAtual -= Time.deltaTime;
 
-            slider.value = Mathf.Lerp(
-                0f,
-                cooldown,
-                tempoAtual / tempoTimeStop
-            );
+            AtualizarSlider(tempoAtual, tempoTimeStop);
 
             yield return null;
         }
 
-        slider.value = 0f;
+        AtualizarSlider(0f, cooldown);
 
         timeManager.SetTimeMultiplier(1f);
-
         globalVolume.sharedProfile = normal;
+
+        tempoParado = false;
 
         yield return StartCoroutine(Cooldown());
 
         podeUsarTimeStop = true;
+
         rotinaAtual = null;
     }
 
@@ -89,15 +105,11 @@ public class PlayerTimeControl : MonoBehaviour
         {
             tempoAtual += Time.deltaTime;
 
-            slider.value = Mathf.Lerp(
-                0f,
-                cooldown,
-                tempoAtual / cooldown
-            );
+            AtualizarSlider(tempoAtual, cooldown);
 
             yield return null;
         }
 
-        slider.value = cooldown;
+        AtualizarSlider(cooldown, cooldown);
     }
 }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7434549332477663847}
   - component: {fileID: 8743714817790527807}
   - component: {fileID: 8218472771531947189}
+  - component: {fileID: 3609019815533352186}
   m_Layer: 0
   m_Name: PlataformaFuturoEmissao.002
   m_TagString: Untagged
@@ -118,6 +119,18 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &3609019815533352186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406718669186416785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb328a692707be4eb05e2da7e92ada0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXTimeAffected
 --- !u!1 &640655691771442847
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,6 +142,7 @@ GameObject:
   - component: {fileID: 8431963665076061435}
   - component: {fileID: 5699256181917068990}
   - component: {fileID: 8690855985467635532}
+  - component: {fileID: 5646623738485397249}
   m_Layer: 0
   m_Name: PlataformaFuturoEmissao
   m_TagString: Untagged
@@ -236,6 +250,18 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &5646623738485397249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640655691771442847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb328a692707be4eb05e2da7e92ada0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXTimeAffected
 --- !u!1 &957023780922992990
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,6 +455,7 @@ GameObject:
   - component: {fileID: 3017999929984057279}
   - component: {fileID: 1560938056398693711}
   - component: {fileID: 6477506923211915582}
+  - component: {fileID: 6581221172427555661}
   m_Layer: 0
   m_Name: PlataformaFuturoEmissao.001
   m_TagString: Untagged
@@ -536,6 +563,18 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &6581221172427555661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5070403028596153261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb328a692707be4eb05e2da7e92ada0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXTimeAffected
 --- !u!1 &7801213774774265191
 GameObject:
   m_ObjectHideFlags: 0
@@ -547,6 +586,7 @@ GameObject:
   - component: {fileID: 2903097549150502508}
   - component: {fileID: 183536956040521224}
   - component: {fileID: 9016890141539152729}
+  - component: {fileID: 7971272165025913401}
   m_Layer: 0
   m_Name: PlataformaFuturoEmissao.003
   m_TagString: Untagged
@@ -654,3 +694,15 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &7971272165025913401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801213774774265191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb328a692707be4eb05e2da7e92ada0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXTimeAffected
