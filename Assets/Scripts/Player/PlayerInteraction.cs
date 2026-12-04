@@ -1,10 +1,18 @@
 using System;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInteraction: MonoBehaviour
 {
+    private struct MoveObjectCandidate
+    {
+        public GameObject GameObject;
+        public Action Enable;
+        public Action Disable;
+    }
+
     [Header("References")]
     [SerializeField] private CinemachineInputAxisController cameraInputAxisController;
     [SerializeField] private GameObject keyOnAliceHand;
@@ -16,6 +24,7 @@ public class PlayerInteraction: MonoBehaviour
     private GameObject moveObject;  
     private Action moveObjectEnable;
     private Action moveObjectDisable;
+    private readonly List<MoveObjectCandidate> nearbyMoveObjects = new List<MoveObjectCandidate>();
     private bool isMoveObjectMode = false;
 
     public event Action<bool, bool> OnMoveObjectPromptChanged;
@@ -123,25 +132,34 @@ public class PlayerInteraction: MonoBehaviour
 
     public void PossibilityToMoveObject(GameObject go, Action enable, Action disable)
     {
-        moveObject = go;
-        moveObjectEnable = enable;
-        moveObjectDisable = disable;
+        if (go == null) return;
 
-        if (!isMoveObjectMode && moveObject != null)
-        {
-            UpdateMoveObjectPrompt(true, false);
-        }
+        UpsertMoveObjectCandidate(go, enable, disable);
+
+        // Não sobrescreve a referência da caixa atualmente carregada ao encostar em outra.
+        if (isMoveObjectMode) return;
+
+        SetActiveMoveObjectCandidate(go, enable, disable);
+        UpdateMoveObjectPrompt(true, false);
     }
 
     public void RemovePossibilityToMoveObject(GameObject go)
     {
+        RemoveMoveObjectCandidate(go);
+
         if (isMoveObjectMode) return;
         if (moveObject != null && moveObject.Equals(go)) 
         {
-            moveObject = null;
-            moveObjectEnable = null;
-            moveObjectDisable = null;
-            UpdateMoveObjectPrompt(false, false);
+            if (TryGetLastValidMoveObjectCandidate(out MoveObjectCandidate fallback))
+            {
+                SetActiveMoveObjectCandidate(fallback.GameObject, fallback.Enable, fallback.Disable);
+                UpdateMoveObjectPrompt(true, false);
+            }
+            else
+            {
+                ClearActiveMoveObjectCandidate();
+                UpdateMoveObjectPrompt(false, false);
+            }
         }
     }
 
@@ -155,36 +173,33 @@ public class PlayerInteraction: MonoBehaviour
     {
         if (isMoveObjectMode)
         {
+            isMoveObjectMode = false;
+            if (playerMovement != null)
+            {
+                playerMovement.SetMoveObjectMode(false, null);
+                playerMovement.SetDefaultSpeed();
+            }
             if (moveObject != null)
             {
-                isMoveObjectMode = false;
-                if (playerMovement != null)
-                {
-                    playerMovement.SetMoveObjectMode(false, null);
-                    playerMovement.SetDefaultSpeed();
-                }
                 moveObjectDisable?.Invoke();
-                moveObject = null;
-                moveObjectEnable = null;
-                moveObjectDisable = null;
-                UpdateMoveObjectPrompt(false, false);
-                return true;
             }
-        }else
+            nearbyMoveObjects.Clear();
+            ClearActiveMoveObjectCandidate();
+            UpdateMoveObjectPrompt(false, false);
+            return true;
+        }
+        else if (moveObject != null)
         {
-            if (moveObject != null)
+            isMoveObjectMode = true;
+            if (playerMovement != null)
             {
-                isMoveObjectMode = true;
-                if (playerMovement != null)
-                {
-                    playerMovement.SetMoveObjectMode(true, moveObject);
-                    playerMovement.SetSpeed(playerMovement.GetSpeed()/2);
-                }
-                moveObjectEnable?.Invoke();
-                UpdateMoveObjectPrompt(true, true);
-                return true;
+                playerMovement.SetMoveObjectMode(true, moveObject);
+                playerMovement.SetSpeed(playerMovement.GetSpeed()/2);
             }
-        }  
+            moveObjectEnable?.Invoke();
+            UpdateMoveObjectPrompt(true, true);
+            return true;
+        }
         return false;
 
         // Retorna true se alguma interacao foi comecada ou terminada. False caso contrario.
@@ -192,6 +207,72 @@ public class PlayerInteraction: MonoBehaviour
     }
     
     // ----------------- Private Methods -----------------
+
+    private void SetActiveMoveObjectCandidate(GameObject go, Action enable, Action disable)
+    {
+        moveObject = go;
+        moveObjectEnable = enable;
+        moveObjectDisable = disable;
+    }
+
+    private void ClearActiveMoveObjectCandidate()
+    {
+        moveObject = null;
+        moveObjectEnable = null;
+        moveObjectDisable = null;
+    }
+
+    private void UpsertMoveObjectCandidate(GameObject go, Action enable, Action disable)
+    {
+        for (int i = 0; i < nearbyMoveObjects.Count; i++)
+        {
+            if (nearbyMoveObjects[i].GameObject == go)
+            {
+                nearbyMoveObjects[i] = new MoveObjectCandidate
+                {
+                    GameObject = go,
+                    Enable = enable,
+                    Disable = disable
+                };
+                return;
+            }
+        }
+
+        nearbyMoveObjects.Add(new MoveObjectCandidate
+        {
+            GameObject = go,
+            Enable = enable,
+            Disable = disable
+        });
+    }
+
+    private void RemoveMoveObjectCandidate(GameObject go)
+    {
+        for (int i = nearbyMoveObjects.Count - 1; i >= 0; i--)
+        {
+            if (nearbyMoveObjects[i].GameObject == null || nearbyMoveObjects[i].GameObject == go)
+            {
+                nearbyMoveObjects.RemoveAt(i);
+            }
+        }
+    }
+
+    private bool TryGetLastValidMoveObjectCandidate(out MoveObjectCandidate candidate)
+    {
+        for (int i = nearbyMoveObjects.Count - 1; i >= 0; i--)
+        {
+            if (nearbyMoveObjects[i].GameObject != null)
+            {
+                candidate = nearbyMoveObjects[i];
+                return true;
+            }
+
+            nearbyMoveObjects.RemoveAt(i);
+        }
+
+        candidate = default;
+        return false;
+    }
 
     private void UpdateMoveObjectPrompt(bool visible, bool isCarrying)
     {
