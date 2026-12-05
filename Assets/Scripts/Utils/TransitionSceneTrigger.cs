@@ -38,7 +38,6 @@ public class TransitionSceneTrigger : MonoBehaviour
         
         if (other.CompareTag("Player"))
         {
-            if (MusicManager.instance != null) MusicManager.instance.PlayMusic(0);
             StartCoroutine(I_SceneTransition(other.gameObject));
         }
     }
@@ -47,20 +46,16 @@ public class TransitionSceneTrigger : MonoBehaviour
     {
         player.GetComponent<PlayerMovement>().SetMovementEnabled(false);
         player.GetComponent<PlayerInteraction>().UnlockCursor();
-        GameManager.Instance.Hud.BlackFadeFinishOnMiddle(duration: 0.75f);
+        GameManager.Instance.Hud.BlackFadeFinishOnMiddle(duration: 0.5f);
         
-        yield return new WaitForSeconds(0.75f);
+        yield return new WaitForSeconds(0.5f);
 
         if (isVictory)
         {
             InfoManager.Instance.SetVictory(true);
             yield return new WaitForSeconds(3f);
         }
-        else
-        {
-            yield return new WaitForSeconds(0.25f);
-        }
-        
-        SceneManager.LoadSceneAsync(nextSceneName);
+
+        LoadingScreen.instance.LoadScene(nextSceneName, 0);
     }
 }
