@@ -174,7 +174,10 @@ public class TimeTravel : MonoBehaviour
         if (toEnable)
         {
             RenderSettings.skybox = timeManagerInfo.skybox;
-            globalVolume.sharedProfile = timeManagerInfo.volumeProfile;
+            try
+            {
+                globalVolume.sharedProfile = timeManagerInfo.volumeProfile;
+            }catch {}
         }
 
         if (checkCollisions)
