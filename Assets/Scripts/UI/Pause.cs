@@ -6,9 +6,11 @@ public class Pause : MonoBehaviour
 {
     public GameObject pauseMenu;
     public GameObject optionsMenu;
+    public GameObject helpMenu;
     public GameObject[] PauseComponents;
 
     bool optionsMenuOpen = false;
+    bool helpMenuOpen = false;
 
     public void PauseGame(InputAction.CallbackContext context)
     {
@@ -24,7 +26,7 @@ public class Pause : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
 
             }
-            else if (pauseMenu.activeSelf == true && optionsMenuOpen == false)
+            else if (pauseMenu.activeSelf == true && optionsMenuOpen == false&&!helpMenuOpen)
             {
                 pauseMenu.SetActive(false);
 
@@ -77,6 +79,21 @@ public class Pause : MonoBehaviour
         UIGlitch glitch = optionsMenu.GetComponent<UIGlitch>();
         glitch.ChangeGlitch();
         optionsMenuOpen = false;
+    }
+
+    public void OpenHelpMenu()
+    {
+        helpMenu.SetActive(true);
+        UIGlitch glitch = helpMenu.GetComponent<UIGlitch>();
+        glitch.PlayGlitch();
+        helpMenuOpen = true;
+    }
+
+    public void CloseHelpMenu()
+    {
+        UIGlitch glitch = helpMenu.GetComponent<UIGlitch>();
+        glitch.ChangeGlitch();
+        helpMenuOpen = false;
     }
 
     public void GoToMainMenu()
