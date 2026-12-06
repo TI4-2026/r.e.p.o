@@ -49,6 +49,7 @@ public class MusicManager : MonoBehaviour//singleton
         {
             if (i != music)
             {
+                musics[i].Play();
                 musics[i].volume = 0;
             }
             else

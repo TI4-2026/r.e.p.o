@@ -12,6 +12,7 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
     private PlayerInteraction playerInteraction;
     private bool isMoveObjectMode = false;
     private bool isPlayerClose = false;
+    private bool isInteractionRegistered = false;
     private bool falling = false;
     private Transform defaultParent;
 
@@ -44,12 +45,24 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
 
     public override void OnPlayerCollisionEnter(GameObject player)
     {
-        if (IsDisableInteraction() || falling) return;
         if (player == null || !player.TryGetComponent(out PlayerInteraction interaction)) return;
 
         isPlayerClose = true;
         playerInteraction = interaction;
-        playerInteraction.PossibilityToMoveObject(gameObject, EnableMoveObjectMode, DisableMoveObjectMode);
+        RefreshInteractionPossibility();
+    }
+
+    public override void OnPlayerCollisionStay(GameObject player)
+    {
+        if (!isPlayerClose)
+        {
+            if (player == null || !player.TryGetComponent(out PlayerInteraction interaction)) return;
+
+            isPlayerClose = true;
+            playerInteraction = interaction;
+        }
+
+        RefreshInteractionPossibility();
     }
 
     public override void OnPlayerCollisionExit(GameObject player)
@@ -57,6 +70,7 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
         if (!isPlayerClose) return;
 
         isPlayerClose = false;
+        isInteractionRegistered = false;
         if (playerInteraction != null)
         {
             playerInteraction.RemovePossibilityToMoveObject(gameObject);
@@ -70,6 +84,28 @@ public class BoxBehaviour : PlayerCollisionObject // !!! ESTA HERDANDO DE "Playe
     {
         meshFuture.SetActive(TimeTravel.isFuture);
         meshPast.SetActive(!TimeTravel.isFuture);
+        RefreshInteractionPossibility();
+    }
+
+    private void RefreshInteractionPossibility()
+    {
+        if (!isPlayerClose || playerInteraction == null) return;
+
+        bool canInteract = !IsDisableInteraction() && !falling;
+        if (canInteract)
+        {
+            // Evita registrar enquanto outro objeto ainda está sendo carregado; o Stay revalida depois.
+            if (!isInteractionRegistered && !playerInteraction.IsMoveObjectMode)
+            {
+                isInteractionRegistered = true;
+                playerInteraction.PossibilityToMoveObject(gameObject, EnableMoveObjectMode, DisableMoveObjectMode);
+            }
+        }
+        else if (isInteractionRegistered)
+        {
+            isInteractionRegistered = false;
+            playerInteraction.RemovePossibilityToMoveObject(gameObject);
+        }
     }
 
     public void EnableMoveObjectMode()

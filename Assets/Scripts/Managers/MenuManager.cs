@@ -35,9 +35,7 @@ public class MenuManager : MonoBehaviour
 
     public void StartGame()
     {
-        MusicManager.instance.PlayMusic(1);
-        Debug.Log("Loading game scene");
-        LoadScene(gameSceneName);
+        LoadingScreen.instance.LoadScene(gameSceneName, 1);
     }
 
     public void Options()
@@ -72,30 +70,5 @@ public class MenuManager : MonoBehaviour
     {
         Debug.Log("Quitting game");
         Application.Quit();
-    }
-
-    // ------------------- Private Methods -------------------
-
-    private void LoadScene(string sceneName)
-    {
-        StartCoroutine(LoadSceneAsync(sceneName));
-    }
-
-    private IEnumerator LoadSceneAsync(string sceneName)
-    {
-        yield return new WaitForSeconds(0.5f);
-
-        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-        MenuUi.ShowLoadingScreen();
-        operation.allowSceneActivation = false;
-
-        yield return new WaitForSeconds(1f);
-
-        operation.allowSceneActivation = true;
-
-        while (!operation.isDone)
-        {
-            yield return null;
-        }
     }
 }

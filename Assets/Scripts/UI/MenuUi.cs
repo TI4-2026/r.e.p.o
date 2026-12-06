@@ -21,13 +21,6 @@ public class MenuUi : MonoBehaviour
 
     // ------------------- Public Methods -------------------
 
-    public void ShowLoadingScreen()
-    {
-        loadingScreen.SetActive(true);
-        UIGlitch glitch = loadingScreen.GetComponent<UIGlitch>();
-        glitch.PlayGlitch();
-    }
-
     public void ShowOptionsScreen()
     {
         optionsScreen.SetActive(true);

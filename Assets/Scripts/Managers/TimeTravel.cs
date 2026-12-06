@@ -53,6 +53,7 @@ public class TimeTravel : MonoBehaviour
     private float cooldown;
     private const float CooldownDuration = 2f;
     private bool isChangingTime; // Sera verdadeiro enquanto o player estiver na animacao de mudar o tempo
+    public bool IsChangingTime => isChangingTime;
     private int playersCollisionDeath; // Quant. vezes o player morreu por colisao dentro de objeto
     
     private bool onBlockedArea; // Sera verdadeiro enquanto o player estiver em uma area que nao se pode mudar o tempo
@@ -158,6 +159,8 @@ public class TimeTravel : MonoBehaviour
             ApplyTimeChangeAux(pastSO, true, true);
             ApplyTimeChangeAux(futureSO, false, false);
         }
+
+        _playerDash.HandleTimeChanged();
     }
     
     private void ApplyTimeChangeAux(TimeTravel_ManagerInfo timeManagerInfo, bool toEnable, bool checkCollisions)

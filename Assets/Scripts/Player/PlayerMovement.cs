@@ -152,6 +152,8 @@ public class PlayerMovement : MonoBehaviour
         isVelocityOverridden = true;
         horizontalVel = new Vector3(vel.x, 0f, vel.z);
         horizontalVelRef = Vector3.zero;
+        jumpRequested = false;
+        jumpButtonHeld = false;
     }
 
     public void ClearExternalHorizontalVelocity(bool preserveRunMomentum = false)
@@ -292,7 +294,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (!isMovementEnabled) return;
+        if (!isMovementEnabled || isVelocityOverridden) return;
 
         if (context.started)
         {
@@ -535,7 +537,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryLedgeGrab()
     {
-        if (!ledgeGrabAvailable || !isMovementEnabled || isMoveObjectMode || isGrounded ||
+        if (!ledgeGrabAvailable || !isMovementEnabled || isVelocityOverridden || isMoveObjectMode || isGrounded ||
             !characterController.enabled || ledgeGrabLayers.value == 0)
             return;
 

@@ -45,6 +45,7 @@ public class PlatformBehavior : PlayerCollisionObject, ITimeAffectable
 
     protected virtual void FixedUpdate()
     {
+        TimeManager.Instance.Register(this);
         Movement();
     }
 

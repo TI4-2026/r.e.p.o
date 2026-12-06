@@ -3572,7 +3572,7 @@ MonoBehaviour:
   animationDuration:
   - 0
   - 2
-  - 6
+  - 4
   - 2
   timeBetweenAnimations: 1
   timeToRestoreCamera: 3
@@ -21618,6 +21618,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDialog
   dialogo: {fileID: 11400000, guid: 748451c41d2bb444f8dfd12caf3a9b2c, type: 2}
+  isDelayed: 0
+  delay: 0
 --- !u!65 &556789316
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -38955,6 +38957,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDialog
   dialogo: {fileID: 11400000, guid: 86e2070e35183cb4cb0148d5c3154e6d, type: 2}
+  isDelayed: 1
+  delay: 14.3
 --- !u!65 &808840491
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -53899,6 +53903,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDialog
   dialogo: {fileID: 11400000, guid: 247bf2b8d9ce7a746b1b59dc69810704, type: 2}
+  isDelayed: 0
+  delay: 0
 --- !u!65 &1152317944
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -58832,8 +58838,8 @@ GameObject:
   - component: {fileID: 1314609559}
   - component: {fileID: 1314609557}
   - component: {fileID: 1314609558}
-  - component: {fileID: 1314609556}
   - component: {fileID: 1314609561}
+  - component: {fileID: 1314609556}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -86017,6 +86023,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDialog
   dialogo: {fileID: 11400000, guid: 115106d7d80e2ec4187ac48bb6082155, type: 2}
+  isDelayed: 0
+  delay: 0
 --- !u!65 &1887973453
 BoxCollider:
   m_ObjectHideFlags: 0

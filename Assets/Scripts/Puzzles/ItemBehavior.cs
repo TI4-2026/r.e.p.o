@@ -26,9 +26,12 @@ public class ItemBehavior : MonoBehaviour
             other.gameObject.GetComponent<PlayerInteraction>().EnableKeyOnAliceHand();
             other.gameObject.GetComponent<PlayerMovement>().SetMovementEnabled(false);
             keyModel.SetActive(false);
-            MusicManager.instance.PlayMusic(3);
+            if (TimeTravel.isFuture)
+                MusicManager.instance.PlayMusic(4);
+            else
+                MusicManager.instance.PlayMusic(3);
 
-            StartCoroutine(I_OnTriggerEnter());
+           StartCoroutine(I_OnTriggerEnter());
         }
     }
 
