@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class TimeTravel_ManagerInfo : MonoBehaviour
 {
@@ -11,4 +12,5 @@ public class TimeTravel_ManagerInfo : MonoBehaviour
 
     [Header("Assets")]
     public Material skybox;
+    public VolumeProfile volumeProfile;
 }

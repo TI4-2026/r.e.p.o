@@ -16,7 +16,7 @@ public class PlayerTimeControl : MonoBehaviour
 
     [Header("Global Volume")]
     [SerializeField] private Volume globalVolume;
-    [SerializeField] private VolumeProfile normal;
+    [SerializeField] private VolumeProfile future, past;
     [SerializeField] private VolumeProfile timeStop;
 
     private bool tempoParado = false;
@@ -30,7 +30,7 @@ public class PlayerTimeControl : MonoBehaviour
         timeManager = TimeManager.Instance;
 
         AtualizarSlider(cooldown, cooldown);
-        globalVolume.sharedProfile = normal;
+        globalVolume.sharedProfile = future;
     }
 
     void AtualizarSlider(float valor, float valorMax)
@@ -86,7 +86,14 @@ public class PlayerTimeControl : MonoBehaviour
         AtualizarSlider(0f, cooldown);
 
         timeManager.SetTimeMultiplier(1f);
-        globalVolume.sharedProfile = normal;
+        if (TimeTravel.isFuture)
+        {
+            globalVolume.sharedProfile = future;
+        }
+        else
+        {
+            globalVolume.sharedProfile = past;
+        }
 
         tempoParado = false;
 

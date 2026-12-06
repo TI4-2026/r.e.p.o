@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using UnityEngine.Rendering;
 
 public class TimeTravel : MonoBehaviour
 {
@@ -63,6 +64,8 @@ public class TimeTravel : MonoBehaviour
     private PlayerCollisionSelf _playerCollisionSelf;
     private PlayerDash _playerDash;
     private GameManager gameManager;
+
+    public Volume globalVolume; // Volume global para mudar o profile 
     
     // ----------------- Default Methods -----------------
     
@@ -171,6 +174,7 @@ public class TimeTravel : MonoBehaviour
         if (toEnable)
         {
             RenderSettings.skybox = timeManagerInfo.skybox;
+            globalVolume.sharedProfile = timeManagerInfo.volumeProfile;
         }
 
         if (checkCollisions)
