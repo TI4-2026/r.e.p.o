@@ -19,7 +19,7 @@ public class WorldMusic : MonoBehaviour
             else if (scene == "Level_Armazem")
                 MusicManager.instance.ChangeMusic(5);
             else if (scene == "museu")
-                MusicManager.instance.ChangeMusic(1);
+                MusicManager.instance.ChangeMusic(7);
         }
         else
         {
@@ -28,7 +28,7 @@ public class WorldMusic : MonoBehaviour
             else if (scene == "Level_Armazem")
                 MusicManager.instance.ChangeMusic(6);
             else if (scene == "museu")
-                MusicManager.instance.ChangeMusic(2);
+                MusicManager.instance.ChangeMusic(8);
         }
     }
 }

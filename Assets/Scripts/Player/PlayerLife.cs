@@ -134,6 +134,7 @@ public class PlayerLife : MonoBehaviour
         StopAllCoroutines();
         isKnockedBack = false;
         Time.timeScale = 0f;
+        MusicManager.instance.PlayMusic(9);
 
         if (playerInteraction != null)
         {
