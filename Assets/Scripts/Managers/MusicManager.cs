@@ -83,7 +83,24 @@ public class MusicManager : MonoBehaviour//singleton
         currentMusic = music;
     }
 
-    public static void PlaySound(AudioClip clip, Vector2 position)
+    public static void PlaySound(AudioClip clip, Vector3 position)
+    {
+        if (Time.unscaledTime - soundCooldown < 0.1f) return;
+        soundCooldown = Time.unscaledTime;
+
+        GameObject tempGO = new GameObject("TempAudio");
+        tempGO.transform.position = position;
+        AudioSource aSource = tempGO.AddComponent<AudioSource>();
+        aSource.clip = clip;
+        aSource.outputAudioMixerGroup = sfxMixerGroup;
+        aSource.spatialBlend = 1f;
+        aSource.minDistance = 7f;
+        aSource.maxDistance = 50f;
+        aSource.PlayOneShot(clip);
+        GameObject.Destroy(tempGO, clip.length);
+    }
+
+    public static void PlayFixedSound(AudioClip clip, Vector3 position)
     {
         if (Time.unscaledTime - soundCooldown < 0.1f) return;
         soundCooldown = Time.unscaledTime;
