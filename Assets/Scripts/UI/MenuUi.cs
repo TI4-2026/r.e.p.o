@@ -8,6 +8,7 @@ public class MenuUi : MonoBehaviour
     [SerializeField] private GameObject creditsScreen1;
     [SerializeField] private GameObject creditsScreen2;
     [SerializeField] private GameObject creditsScreen3;
+    [SerializeField] private AudioClip glitchSoundSfx;
 
     private void Start()
     {
@@ -26,6 +27,7 @@ public class MenuUi : MonoBehaviour
         optionsScreen.SetActive(true);
         UIGlitch glitch = optionsScreen.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void ShowCreditsScreen1()
@@ -33,6 +35,7 @@ public class MenuUi : MonoBehaviour
         creditsScreen1.SetActive(true);
         UIGlitch glitch = creditsScreen1.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void ShowCreditsScreen2()
@@ -42,6 +45,7 @@ public class MenuUi : MonoBehaviour
         close.ChangeGlitch();
         UIGlitch glitch = creditsScreen2.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void ShowCreditsScreen3()
@@ -51,6 +55,7 @@ public class MenuUi : MonoBehaviour
         close.ChangeGlitch();
         UIGlitch glitch = creditsScreen3.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void HideLoadingScreen()
@@ -62,6 +67,7 @@ public class MenuUi : MonoBehaviour
     {
         UIGlitch close = optionsScreen.GetComponent<UIGlitch>();
         close.ChangeGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void HideCreditsScreen1()
@@ -85,7 +91,8 @@ public class MenuUi : MonoBehaviour
         close[0] = creditsScreen1.GetComponent<UIGlitch>();
         close[1] = creditsScreen2.GetComponent<UIGlitch>();
         close[2] = creditsScreen3.GetComponent<UIGlitch>();
-        for(int i = 0; i < close.Length; i++)
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
+        for (int i = 0; i < close.Length; i++)
         {
             if (close[i].gameObject.activeInHierarchy)
             {

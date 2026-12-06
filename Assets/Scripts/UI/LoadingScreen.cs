@@ -6,6 +6,7 @@ public class LoadingScreen : MonoBehaviour
 {
     public GameObject loadingScreen;
     public static LoadingScreen instance;
+    [SerializeField] private AudioClip glitchSoundSfx;
 
     private void Awake()
     {
@@ -47,6 +48,7 @@ public class LoadingScreen : MonoBehaviour
         loadingScreen.SetActive(true);
         UIGlitch glitch = loadingScreen.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void HideLoadingScreen()

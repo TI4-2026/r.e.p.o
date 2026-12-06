@@ -9,6 +9,7 @@ public class Pause : MonoBehaviour
     public GameObject helpMenu;
     public GameObject featureMenu;
     public GameObject[] PauseComponents;
+    [SerializeField] private AudioClip glitchSoundSfx;
 
     bool optionsMenuOpen = false;
     bool helpMenuOpen = false;
@@ -53,6 +54,7 @@ public class Pause : MonoBehaviour
             {
                 UIGlitch glitch = pauseMenu.GetComponent<UIGlitch>();
                 glitch.PlayGlitch();
+                MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
             });
     }
 }
@@ -61,6 +63,7 @@ public class Pause : MonoBehaviour
     {
         UIGlitch glitch = pauseMenu.GetComponent<UIGlitch>();
         glitch.ChangeGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
 
         Time.timeScale = 1f;
 
@@ -72,6 +75,7 @@ public class Pause : MonoBehaviour
     {
         UIGlitch glitch = optionsMenu.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         optionsMenuOpen = true;
     }
 
@@ -79,6 +83,7 @@ public class Pause : MonoBehaviour
     {
         UIGlitch glitch = optionsMenu.GetComponent<UIGlitch>();
         glitch.ChangeGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         optionsMenuOpen = false;
     }
 
@@ -87,6 +92,7 @@ public class Pause : MonoBehaviour
         helpMenu.SetActive(true);
         UIGlitch glitch = helpMenu.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         helpMenuOpen = true;
     }
 
@@ -96,11 +102,13 @@ public class Pause : MonoBehaviour
         {
             UIGlitch glitch = helpMenu.GetComponent<UIGlitch>();
             glitch.ChangeGlitch();
+            MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         }
         if (featureMenu.activeInHierarchy)
         {
             UIGlitch glitch = featureMenu.GetComponent<UIGlitch>();
             glitch.ChangeGlitch();
+            MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         }
         helpMenuOpen = false;
     }
@@ -109,6 +117,9 @@ public class Pause : MonoBehaviour
         featureMenu.SetActive(true);
         UIGlitch glitch = helpMenu.GetComponent<UIGlitch>();
         glitch.ChangeGlitch();
+        glitch = featureMenu.GetComponent<UIGlitch>();
+        glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
     }
 
     public void GoToMainMenu()

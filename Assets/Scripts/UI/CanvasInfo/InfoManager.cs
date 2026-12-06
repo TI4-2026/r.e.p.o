@@ -26,6 +26,7 @@ public class InfoManager : MonoBehaviour
     [SerializeField] private GameObject cardPrefab;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private AudioClip glitchSoundSfx;
     private Canvas canvas;
 
     private List<GameObject> cardsActive;
@@ -53,6 +54,7 @@ public class InfoManager : MonoBehaviour
         GameObject card = Instantiate(cardPrefab, cardList.transform);
         UIGlitch glitch = card.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
+        MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
         card.GetComponent<CardBehavior>().InitializeCard(data);
         
         cardsActive.Add(card);

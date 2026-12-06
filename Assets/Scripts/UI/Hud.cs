@@ -254,7 +254,7 @@ public class Hud : MonoBehaviour
     
     public void TimeChangeEffect(float animSpeedMulti=1f, bool showEndFewSeconds = true)
     {
-        MusicManager.PlaySound(timeSoundSfx, transform.position);
+        MusicManager.PlayFixedSound(timeSoundSfx, transform.position);
         timeTravelEffect.gameObject.SetActive(true);
         timeTravelEffect.SetFloat("Speed", 1f * animSpeedMulti);
         timeTravelEffect.Play("ClockAnim");
