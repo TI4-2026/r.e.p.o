@@ -94701,6 +94701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2138813441}
   - component: {fileID: 2138813440}
+  - component: {fileID: 2138813442}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameManager
@@ -94742,6 +94743,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2138813442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138813438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39556ad642c439f48a196b8a9ec8a468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cheats
+  scene1: Lobby
+  scene2: Level_Armazem
+  scene3: museu
+  healAmount: 100
 --- !u!1001 &2140295432
 PrefabInstance:
   m_ObjectHideFlags: 0
