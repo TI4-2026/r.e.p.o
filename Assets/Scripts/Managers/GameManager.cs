@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -45,6 +46,19 @@ public class GameManager : MonoBehaviour
     private int keysCollected = 0;
     private int currentCheckpointPriority = 0;
     public bool IsRespawning { get; private set; }
+
+    public void OnSceneChange(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "Menu")
+        {
+            keysCollected = 0;
+        }
+    }
+
+    private void Start()
+    {
+        SceneManager.sceneLoaded += OnSceneChange;
+    }
 
     // --------------- Public Methods ---------------
     
