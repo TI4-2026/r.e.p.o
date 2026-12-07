@@ -52,6 +52,7 @@ public class TransitionSceneTrigger : MonoBehaviour
 
         if (isVictory)
         {
+            HQ.isFinal = true;
             InfoManager.Instance.SetVictory(true);
             yield return new WaitForSeconds(3f);
         }
