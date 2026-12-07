@@ -6,17 +6,6 @@ using System.Collections.Generic;
 using UnityEditor;
 #endif
 
-/// <summary>
-/// Glow + bloom LOCAL para elementos de UI (Texto TMP, Painel, Botão, Image, RawImage).
-/// Não usa Volume / pós-processamento, então não afeta a cena nem outros elementos.
-///
-/// - Texto TMP: desenha as letras num RenderTexture, borra e soma como luz (halo largo).
-///   Opcionalmente usa o Glow nativo do TMP (useNativeTmpGlow).
-/// - Image / Painel / Botão / RawImage: usa a silhueta (alpha) do sprite.
-///
-/// O halo é um filho escondido "UIGlow_Halo". Posição, tamanho e escala dele podem ser
-/// ajustados à mão em "Ajuste manual do halo".
-/// </summary>
 [ExecuteAlways]
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
@@ -93,16 +82,13 @@ public class UIGlow : MonoBehaviour
     Material _displayMat;
     RenderTexture _rtTight;
     RenderTexture _rtWide;
-    float _pad; // margem (em unidades de UI) usada na última reconstrução da textura
+    float _pad;
     int _signature = int.MinValue;
     bool _dirty = true;
 
-    // ------------------------------------------------------------------ API
 
-    /// <summary>Força reconstrução (use se trocar sprite/tamanho por script).</summary>
     public void MarkDirty() => _dirty = true;
 
-    /// <summary>Zera posição, tamanho e escala manuais do halo.</summary>
     [ContextMenu("Resetar ajuste manual do halo")]
     public void ResetHaloAdjust()
     {
@@ -112,7 +98,6 @@ public class UIGlow : MonoBehaviour
         ApplyHaloTransform();
     }
 
-    // ------------------------------------------------------------ Unity msgs
 
     void OnEnable()
     {
@@ -131,7 +116,6 @@ public class UIGlow : MonoBehaviour
         AssignShaders();
         _dirty = true;
 #if UNITY_EDITOR
-        // Não dá para criar objetos dentro do OnValidate, então adia.
         UnityEditor.EditorApplication.delayCall += () =>
         {
             if (this != null && isActiveAndEnabled) Refresh();
@@ -141,7 +125,6 @@ public class UIGlow : MonoBehaviour
 
     void LateUpdate() => Refresh();
 
-    // ------------------------------------------------------------------ Core
 
     void CacheRefs()
     {
@@ -164,7 +147,7 @@ public class UIGlow : MonoBehaviour
         if (controlElementColor && _graphic != null)
         {
             Color c = elementColor;
-            c.a = _graphic.color.a; // preserva o alpha (fade do menu)
+            c.a = _graphic.color.a;
             if (_graphic.color != c) _graphic.color = c;
         }
 
@@ -180,7 +163,6 @@ public class UIGlow : MonoBehaviour
         }
     }
 
-    // Remove Glow/Underlay que ficaram numa instância de material deste texto (de usos anteriores).
     void ClearNativeTmpEffects()
     {
         Material sm = _tmp.fontSharedMaterial;
@@ -201,12 +183,11 @@ public class UIGlow : MonoBehaviour
         return c != null ? Mathf.Max(0.01f, c.scaleFactor) : 1f;
     }
 
-    // ------------------------------------------------------------ TextMeshPro (modo nativo)
 
     Material GetTmpMaterial()
     {
         if (_tmpMat == null || _tmp.fontSharedMaterial != _tmpMat)
-            _tmpMat = _tmp.fontMaterial; // cria instância só deste texto
+            _tmpMat = _tmp.fontMaterial;
         return _tmpMat;
     }
 
@@ -221,7 +202,6 @@ public class UIGlow : MonoBehaviour
         Material m = GetTmpMaterial();
         if (m == null) return;
 
-        // O shader "Mobile/Distance Field" não tem Glow.
         if (!m.HasProperty("_GlowColor"))
         {
             if (_dirty)
@@ -245,7 +225,6 @@ public class UIGlow : MonoBehaviour
             m.SetFloat("_GlowPower", Mathf.Clamp01(1f / glowFalloff));
         }
 
-        // Bloom do texto = Underlay centralizado (sem offset) e bem suave.
         bool bloomOn = bloomIntensity > 0f && bloomSize > 0f && m.HasProperty("_UnderlayColor");
         SetKeyword(m, "UNDERLAY_ON", bloomOn);
         if (bloomOn)
@@ -260,7 +239,6 @@ public class UIGlow : MonoBehaviour
             m.SetFloat("_UnderlaySoftness", Mathf.Clamp01(bloomSize / 50f));
         }
 
-        // O TMP precisa recalcular o padding do mesh para o glow não ser cortado no quad do glifo.
         int sig = System.HashCode.Combine(glowOn, bloomOn, Mathf.RoundToInt(glowSize), Mathf.RoundToInt(bloomSize));
         if (_dirty || sig != _tmpSignature)
         {
@@ -271,7 +249,6 @@ public class UIGlow : MonoBehaviour
         _dirty = false;
     }
 
-    // ------------------------------------------------- Halo (texto, Image, Painel, Botão)
 
     void ApplyHalo()
     {
@@ -303,7 +280,6 @@ public class UIGlow : MonoBehaviour
     int ComputeSignature(Rect r)
     {
         var h = new System.HashCode();
-        // Tamanho quantizado: pequenas animações de tamanho não reconstroem a textura.
         h.Add(Mathf.RoundToInt(r.width / 16f));
         h.Add(Mathf.RoundToInt(r.height / 16f));
         h.Add(glowSize);
@@ -319,7 +295,7 @@ public class UIGlow : MonoBehaviour
             h.Add(_tmp.text);
             h.Add(_tmp.fontSize);
             h.Add(_tmp.font);
-            h.Add(_tmp.color.a > 0.01f); // reconstrói quando o texto deixa de estar invisível
+            h.Add(_tmp.color.a > 0.01f);
         }
         else if (_graphic is Image img)
         {
@@ -336,7 +312,7 @@ public class UIGlow : MonoBehaviour
 
     void GetSource(Rect r, out Texture tex, out Vector4 srcRect, out Vector2 drawn)
     {
-        tex = Texture2D.whiteTexture; // sem sprite = retângulo cheio
+        tex = Texture2D.whiteTexture;
         srcRect = new Vector4(0f, 0f, 1f, 1f);
         drawn = Vector2.one;
 
@@ -387,7 +363,6 @@ public class UIGlow : MonoBehaviour
 
         GetSource(r, out Texture tex, out Vector4 srcRect, out Vector2 drawn);
 
-        // Região do RT onde o elemento fica (centralizada se preserveAspect).
         var dst = new Vector4(
             (pad + r.width * (1f - drawn.x) * 0.5f) / totalW,
             (pad + r.height * (1f - drawn.y) * 0.5f) / totalH,
@@ -410,7 +385,7 @@ public class UIGlow : MonoBehaviour
             _blurMat.SetVector(IdDstRect, dst);
             Graphics.Blit(tex, _rtTight, _blurMat, 0);
         }
-        if (useBloom) Graphics.Blit(_rtTight, _rtWide); // cópia da silhueta, borrada depois com raio maior
+        if (useBloom) Graphics.Blit(_rtTight, _rtWide);
 
         Blur(_rtTight, glowSize * texelsPerUnit);
         if (useBloom) Blur(_rtWide, bloomSize * texelsPerUnit);
@@ -431,7 +406,6 @@ public class UIGlow : MonoBehaviour
         ApplyHaloTransform();
     }
 
-    // Posição / tamanho / escala do halo. Vale na hora, sem reconstruir a textura.
     void ApplyHaloTransform()
     {
         if (_haloGO == null) return;
@@ -447,26 +421,22 @@ public class UIGlow : MonoBehaviour
         if (ht.localScale != scale) ht.localScale = scale;
     }
 
-    // Desenha o mesh do texto TMP (com o próprio shader SDF) no RT. Só o alpha importa.
-    // Região do RT = rect do texto + margem, em espaço local do RectTransform.
     void RenderTextSilhouette(RenderTexture rt, Rect r, float pad, float totalW, float totalH)
     {
         RenderTexture prev = RenderTexture.active;
         RenderTexture.active = rt;
         GL.Clear(false, true, Color.clear);
 
-        _tmp.ForceMeshUpdate(); // garante que o mesh já está gerado
+        _tmp.ForceMeshUpdate();
         TMP_MeshInfo[] infos = _tmp.textInfo != null ? _tmp.textInfo.meshInfo : null;
 
         if (infos != null && infos.Length > 0 && infos[0].mesh != null && infos[0].mesh.vertexCount > 0
             && _tmp.fontSharedMaterial != null)
         {
-            // Cópia do material só para a silhueta, sem glow/underlay (não mexe no material do texto).
             var mat = new Material(_tmp.fontSharedMaterial) { hideFlags = HideFlags.HideAndDontSave };
             mat.DisableKeyword("GLOW_ON");
             mat.DisableKeyword("UNDERLAY_ON");
 
-            // local do texto -> 0..1 do RT
             Matrix4x4 m =
                 Matrix4x4.Scale(new Vector3(1f / totalW, 1f / totalH, 1f)) *
                 Matrix4x4.Translate(new Vector3(-(r.xMin - pad), -(r.yMin - pad), 0f));
@@ -489,7 +459,6 @@ public class UIGlow : MonoBehaviour
 
         RenderTexture tmp = RenderTexture.GetTemporary(rt.descriptor);
         int iterations = Mathf.Max(1, blurIterations);
-        // sigma total ~ metade do raio; cada iteração soma variância.
         float step = radiusTexels * 0.25f / Mathf.Sqrt(iterations);
 
         for (int i = 0; i < iterations; i++)
@@ -512,18 +481,15 @@ public class UIGlow : MonoBehaviour
         _displayMat.SetFloat(IdFalloff, glowFalloff);
         _displayMat.SetFloat(IdWhiteHot, whiteHot);
 
-        // Acompanha o fade/alpha do elemento e o enabled do Graphic.
         float a = _graphic != null ? _graphic.color.a : 1f;
         _halo.color = new Color(1f, 1f, 1f, a);
 
         bool visible = _graphic == null || _graphic.enabled;
         if (_haloGO.activeSelf != visible) _haloGO.SetActive(visible);
 
-        // Em hierarquias com Mask/RectMask2D o Canvas usa um clone do material.
         _halo.SetMaterialDirty();
     }
 
-    // ----------------------------------------------------------- Helpers/cleanup
 
     void EnsureMaterials()
     {
@@ -537,15 +503,14 @@ public class UIGlow : MonoBehaviour
     {
         if (_haloGO != null) return;
 
-        // Remove sobras (ex.: depois de recompilar scripts).
         Transform old = _rt.Find(HaloName);
         if (old != null) Kill(old.gameObject);
 
         _haloGO = new GameObject(HaloName, typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage), typeof(LayoutElement));
         _haloGO.hideFlags = HideFlags.DontSaveInEditor | HideFlags.HideInHierarchy;
-        _haloGO.layer = gameObject.layer; // importante: a câmera da UI precisa enxergar essa layer
+        _haloGO.layer = gameObject.layer;
         _haloGO.transform.SetParent(_rt, false);
-        _haloGO.transform.SetAsFirstSibling(); // desenha logo depois do elemento, antes dos outros filhos
+        _haloGO.transform.SetAsFirstSibling();
 
         _haloGO.GetComponent<LayoutElement>().ignoreLayout = true;
 
@@ -586,7 +551,6 @@ public class UIGlow : MonoBehaviour
 
     void Cleanup()
     {
-        // Texto: desliga o glow/underlay da instância de material deste texto.
         if (_tmp != null && _tmpTouched && _tmpMat != null)
         {
             _tmpMat.DisableKeyword("GLOW_ON");
@@ -597,7 +561,6 @@ public class UIGlow : MonoBehaviour
         _tmpTouched = false;
         _tmpSignature = int.MinValue;
 
-        // Halo
         ReleaseTextures();
         if (_haloGO != null) Kill(_haloGO);
         _haloGO = null;
@@ -618,46 +581,36 @@ public class UIGlow : MonoBehaviour
 }
 
 #if UNITY_EDITOR
-// Inspector em PT-BR. Só troca o texto exibido (os nomes dos campos não mudam),
-// então nenhum valor já configurado na cena se perde. Termos como Glow, Bloom,
-// Halo e Falloff ficam como são.
 [CustomEditor(typeof(UIGlow))]
 [CanEditMultipleObjects]
 class UIGlowInspector : Editor
 {
     static readonly Dictionary<string, string> Labels = new Dictionary<string, string>
     {
-        // Cor do elemento
         { "controlElementColor", "Controlar Cor do Elemento" },
         { "elementColor", "Cor do Elemento" },
 
-        // Glow
         { "glowColor", "Cor do Glow" },
         { "glowIntensity", "Intensidade do Glow" },
         { "glowSize", "Tamanho do Glow" },
         { "glowFalloff", "Atenuação do Glow" },
 
-        // Texto TMP
         { "useNativeTmpGlow", "Usar Glow Nativo do TMP" },
         { "textGlowInner", "Glow Interno do Texto" },
         { "textGlowOffset", "Deslocamento do Glow do Texto" },
 
-        // Bloom
         { "bloomIntensity", "Intensidade do Bloom" },
         { "bloomSize", "Tamanho do Bloom" },
         { "whiteHot", "Branco no Centro" },
 
-        // Ajuste manual do halo
         { "haloOffset", "Posição do Halo" },
         { "haloSizeAdjust", "Ajuste de Tamanho do Halo" },
         { "haloScale", "Escala do Halo" },
 
-        // Qualidade
         { "quality", "Qualidade" },
         { "blurIterations", "Iterações do Blur" },
         { "maxTextureSize", "Tamanho Máximo da Textura" },
 
-        // Shaders
         { "blurShader", "Shader do Blur" },
         { "displayShader", "Shader de Exibição" },
     };
