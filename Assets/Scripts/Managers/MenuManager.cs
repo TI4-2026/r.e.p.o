@@ -35,7 +35,8 @@ public class MenuManager : MonoBehaviour
 
     public void StartGame()
     {
-        LoadingScreen.instance.LoadScene(gameSceneName, 1);
+        HQ.isFinal = false;
+        LoadingScreen.instance.LoadScene(gameSceneName, 10);
     }
 
     public void Options()

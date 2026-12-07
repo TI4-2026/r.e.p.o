@@ -3,7 +3,6 @@ using UnityEngine.EventSystems;
 public class MenuUi : MonoBehaviour
 {
     [Header("UI")]
-    [SerializeField] private GameObject loadingScreen;
     [SerializeField] private GameObject optionsScreen;
     [SerializeField] private GameObject creditsScreen1;
     [SerializeField] private GameObject creditsScreen2;
@@ -13,7 +12,6 @@ public class MenuUi : MonoBehaviour
     private void Start()
     {
         MenuManager.Instance.MenuUi = this;
-        loadingScreen.SetActive(false);
         optionsScreen.SetActive(false);
         creditsScreen1.SetActive(false);
         creditsScreen2.SetActive(false);
@@ -56,11 +54,6 @@ public class MenuUi : MonoBehaviour
         UIGlitch glitch = creditsScreen3.GetComponent<UIGlitch>();
         glitch.PlayGlitch();
         MusicManager.PlayFixedSound(glitchSoundSfx, transform.position);
-    }
-
-    public void HideLoadingScreen()
-    {
-        loadingScreen.SetActive(false);
     }
 
     public void HideOptionsScreen()
