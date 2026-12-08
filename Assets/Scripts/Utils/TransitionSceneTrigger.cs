@@ -57,6 +57,6 @@ public class TransitionSceneTrigger : MonoBehaviour
             yield return new WaitForSeconds(3f);
         }
 
-        LoadingScreen.instance.LoadScene(nextSceneName, 0);
+        LoadingScreen.instance.LoadScene(nextSceneName, 11);
     }
 }
