@@ -34,8 +34,6 @@ public class TransitionSceneTrigger : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        if (!isEnabled) return;
-        
         if (other.CompareTag("Player"))
         {
             StartCoroutine(I_SceneTransition(other.gameObject));
